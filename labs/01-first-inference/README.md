@@ -4,18 +4,18 @@
 
 ## 环境和运行步骤
 
-需要 JDK 17、Android SDK Platform 36、Python 3、`curl` 和 Android API 24 或更新版本的运行设备。初次构建会下载 Gradle 和 Maven 依赖，模型也只在准备阶段下载。模型、标签和照片都随 APK 安装。
+需要 JDK 17、Android SDK Platform 36 和 Android API 24 或更新版本的运行设备。初次构建会下载 Gradle 和 Maven 依赖。仓库已附带模型和标签，它们会与样本照片一起随 APK 安装。 [实验资产来源](../../app/lab-assets/NOTICE.md)
 
-在仓库根目录执行：
+在仓库根目录构建。
 
 ```sh
-python3 labs/01-first-inference/prepare_assets.py
 ./gradlew :app:assembleDebug
 ```
 
-如果你已经从下面的模型来源下载文件，准备脚本也接受本地副本：
+如需重新准备或核验模型和标签，可以运行下列脚本。需要 Python 3，下载时还需要 `curl`。如果已经下载了模型，可以传入本地路径。
 
 ```sh
+python3 labs/01-first-inference/prepare_assets.py
 python3 labs/01-first-inference/prepare_assets.py --model-file /path/to/efficientnet_lite0.tflite
 ```
 

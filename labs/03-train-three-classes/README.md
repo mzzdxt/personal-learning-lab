@@ -4,7 +4,7 @@
 
 ## 准备与训练
 
-需要 Python 3.12、TensorFlow 2.16.2、Pillow 12.3.0，以及[实验 01 的 Android 工程环境](../01-first-inference/README.md)。以下命令从仓库根目录执行，训练产物放在临时目录，Android 资产放在 Git 忽略的 `app/lab-assets/`。
+需要 Python 3.12、TensorFlow 2.16.2、Pillow 12.3.0，以及[实验 01 的 Android 工程环境](../01-first-inference/README.md)。以下命令从仓库根目录执行，训练产物放在临时目录。仓库已附带一份可供 Android 直接使用的实验资产，重新训练后可按下文步骤替换。 [实验资产来源](../../app/lab-assets/NOTICE.md)
 
 ```sh
 python3 -m venv .venv

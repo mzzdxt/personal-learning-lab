@@ -5,6 +5,7 @@
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
 
     <application android:label="音视频实验室" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        <activity android:name=".DecodeActivity" android:exported="false" />
         <activity android:name=".CaptureActivity" android:exported="false" />
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>

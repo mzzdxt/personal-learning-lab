@@ -50,6 +50,13 @@ class MainActivity : Activity() {
             }
         }
         column.addView(capture, MATCH_PARENT, WRAP_CONTENT)
+        val decode = Button(this).apply {
+            text = "解码实验"
+            setOnClickListener {
+                startActivity(Intent(this@MainActivity, DecodeActivity::class.java))
+            }
+        }
+        column.addView(decode, MATCH_PARENT, WRAP_CONTENT)
         column.addView(output, MATCH_PARENT, WRAP_CONTENT)
         setContentView(ScrollView(this).apply { addView(column) })
         savedInstanceState?.getString(SELECTED_VIDEO)?.let { inspect(Uri.parse(it)) }

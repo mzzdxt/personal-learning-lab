@@ -4,3 +4,4 @@
 local.properties
 **/build/
 /labs/01-inspect-mp4/out/
+/labs/02-capture-samples/out/

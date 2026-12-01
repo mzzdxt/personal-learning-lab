@@ -43,6 +43,13 @@ class MainActivity : Activity() {
             accessibilityLiveRegion = TextView.ACCESSIBILITY_LIVE_REGION_POLITE
         }
         column.addView(open, MATCH_PARENT, WRAP_CONTENT)
+        val capture = Button(this).apply {
+            text = "采集实验"
+            setOnClickListener {
+                startActivity(Intent(this@MainActivity, CaptureActivity::class.java))
+            }
+        }
+        column.addView(capture, MATCH_PARENT, WRAP_CONTENT)
         column.addView(output, MATCH_PARENT, WRAP_CONTENT)
         setContentView(ScrollView(this).apply { addView(column) })
         savedInstanceState?.getString(SELECTED_VIDEO)?.let { inspect(Uri.parse(it)) }

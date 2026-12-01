@@ -57,6 +57,13 @@ class MainActivity : Activity() {
             }
         }
         column.addView(decode, MATCH_PARENT, WRAP_CONTENT)
+        val playback = Button(this).apply {
+            text = "播放器"
+            setOnClickListener {
+                startActivity(Intent(this@MainActivity, PlaybackActivity::class.java))
+            }
+        }
+        column.addView(playback, MATCH_PARENT, WRAP_CONTENT)
         column.addView(output, MATCH_PARENT, WRAP_CONTENT)
         setContentView(ScrollView(this).apply { addView(column) })
         savedInstanceState?.getString(SELECTED_VIDEO)?.let { inspect(Uri.parse(it)) }

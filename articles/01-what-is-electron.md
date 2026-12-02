@@ -43,4 +43,4 @@ npm start → electron . → package.json 的 main → main.cjs
 
 开发时本机的 Node.js 和 npm 负责安装依赖、执行命令。打包交付时，Electron 运行时连同应用代码进入发行产物。因为产物带着运行时，包体和运行时升级都要纳入考虑。后面的选型篇会用同一个桌面需求检验这些取舍。[PWA 安装](https://web.dev/learn/pwa/installation) · [Electron 打包](https://www.electronjs.org/docs/latest/tutorial/tutorial-packaging)
 
-窗口已经能显示界面，普通点击也能在页面里处理。等我们真的要打开系统文件选择器时，页面代码就需要把请求交给管理窗口的主进程。下一篇会跟踪这次调用，讲清渲染进程、`preload` 和 IPC 在哪里参与。[Electron IPC](https://www.electronjs.org/docs/latest/tutorial/ipc)
+窗口已经能显示界面，普通点击也能在页面里处理。等我们真的要打开系统文件选择器时，页面代码就需要把请求交给管理窗口的主进程。[下一篇跟踪这次调用](02-process-model-and-ipc.md)，讲清渲染进程、`preload` 和 IPC 在哪里参与。[Electron IPC](https://www.electronjs.org/docs/latest/tutorial/ipc)

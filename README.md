@@ -9,3 +9,4 @@
 | 文章 | 配套实验 |
 | --- | --- |
 | [01 · Electron 是什么？一张网页怎样进入桌面窗口？](articles/01-what-is-electron.md) | [从空目录打开第一个窗口](labs/01-first-window/README.md) |
+| [02 · 点了「打开文件」，哪段代码去找操作系统？](articles/02-process-model-and-ipc.md) | [追踪一次文件选择请求](labs/02-file-picker/README.md) |

@@ -52,15 +52,20 @@ internal fun findTrimPlan(context: Context, uri: Uri, startUs: Long, endUs: Long
 }
 
 @OptIn(UnstableApi::class)
-internal fun trimItem(uri: Uri, plan: TrimPlan, mode: TrimMode, splitGrayscale: Boolean): EditedMediaItem {
+internal fun clippedEditorItem(uri: Uri, plan: TrimPlan, mode: TrimMode): MediaItem {
     val clip = MediaItem.ClippingConfiguration.Builder()
         .setStartPositionUs(plan.startUs)
         .setEndPositionUs(plan.endUs)
         .setStartsAtKeyFrame(mode == TrimMode.SYNC)
         .build()
-    val item = MediaItem.Builder().setUri(uri).setClippingConfiguration(clip).build()
-    return EditedMediaItem.Builder(item).setEffects(Effects(emptyList(), editorEffects(splitGrayscale))).build()
+    return MediaItem.Builder().setUri(uri).setClippingConfiguration(clip).build()
 }
+
+@OptIn(UnstableApi::class)
+internal fun trimItem(uri: Uri, plan: TrimPlan, mode: TrimMode, splitGrayscale: Boolean): EditedMediaItem =
+    EditedMediaItem.Builder(clippedEditorItem(uri, plan, mode))
+        .setEffects(Effects(emptyList(), editorEffects(splitGrayscale)))
+        .build()
 
 @OptIn(UnstableApi::class)
 internal fun trimTransformer(context: Context, mode: TrimMode, listener: Transformer.Listener): Transformer {

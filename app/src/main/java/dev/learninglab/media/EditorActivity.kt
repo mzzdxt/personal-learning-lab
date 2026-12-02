@@ -30,12 +30,14 @@ import androidx.media3.ui.PlayerView
 import java.io.File
 import java.util.concurrent.Executors
 import java.util.concurrent.Future
+import java.util.concurrent.atomic.AtomicBoolean
 
 @OptIn(UnstableApi::class)
 class EditorActivity : ComponentActivity() {
     private val worker = Executors.newSingleThreadExecutor()
     private var clip: Uri? = null
     private var previewUri: Uri? = null
+    private var previewTrim: TrimPlan? = null
     private var player: ExoPlayer? = null
     private var operation: Future<*>? = null
     private var runId = 0
@@ -51,6 +53,7 @@ class EditorActivity : ComponentActivity() {
     private lateinit var exactResult: TextView
     private lateinit var choose: Button
     private lateinit var previewSource: Button
+    private lateinit var previewRange: Button
     private lateinit var previewExport: Button
     private lateinit var playPreview: Button
     private lateinit var filter: CheckBox
@@ -97,6 +100,12 @@ class EditorActivity : ComponentActivity() {
         content.addView(preview, MATCH_PARENT, (180 * resources.displayMetrics.density).toInt())
         val previewActions = LinearLayout(this)
         previewSource = previewActions.addButton("预览源素材", equalWidth = true) { clip?.let { showPreview(it) } }
+        previewRange = previewActions.addButton("预览区间", equalWidth = true) {
+            prepareTrim(TrimMode.EXACT) { source, plan, _ ->
+                showPreview(source, trim = plan)
+                status.text = "预览源区间 ${plan.startUs / 1000}–${plan.endUs / 1000} ms"
+            }
+        }
         previewExport = previewActions.addButton("预览导出", equalWidth = true) { exported?.let { showPreview(Uri.fromFile(it)) } }
         playPreview = previewActions.addButton("播放预览", equalWidth = true) {
             val active = player ?: return@addButton
@@ -118,7 +127,7 @@ class EditorActivity : ComponentActivity() {
             setOnCheckedChangeListener { _, _ ->
                 val source = clip
                 if (source != null && previewUri == source) {
-                    showPreview(source, player?.currentPosition ?: 0)
+                    showPreview(source, player?.currentPosition ?: 0, previewTrim)
                 }
                 updateButtons()
             }
@@ -129,7 +138,7 @@ class EditorActivity : ComponentActivity() {
         exact = trimActions.addButton(TrimMode.EXACT.label, equalWidth = true) { startExport(TrimMode.EXACT) }
         content.addView(trimActions)
         val exportActions = LinearLayout(this)
-        cancel = exportActions.addButton("取消导出", equalWidth = true) { cancelExport() }
+        cancel = exportActions.addButton("取消处理", equalWidth = true) { cancelExport() }
         save = exportActions.addButton("保存 MP4", equalWidth = true) {
             saving = true
             updateButtons()
@@ -150,7 +159,7 @@ class EditorActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
-        if (player == null) previewUri?.let { showPreview(it) }
+        if (player == null && transformer == null) previewUri?.let { showPreview(it, trim = previewTrim) }
     }
 
     override fun onStop() {
@@ -180,8 +189,9 @@ class EditorActivity : ComponentActivity() {
         super.onDestroy()
     }
 
-    private fun showPreview(uri: Uri, startMs: Long = 0L) {
+    private fun showPreview(uri: Uri, startMs: Long = 0L, trim: TrimPlan? = null) {
         previewUri = uri
+        previewTrim = trim
         releasePlayer()
         val next = ExoPlayer.Builder(this).build()
         player = next
@@ -197,7 +207,18 @@ class EditorActivity : ComponentActivity() {
                 if (player === next) status.text = "预览失败：${error.errorCodeName}"
             }
         })
-        next.setMediaItem(MediaItem.fromUri(uri), startMs)
+        val item = if (trim != null) {
+            val firstFrame = AtomicBoolean(true)
+            next.setVideoFrameMetadataListener { ptsUs, _, _, _ ->
+                if (firstFrame.compareAndSet(true, false)) {
+                    Log.i("MediaLabEditor", "preview start_us=${trim.startUs} end_us=${trim.endUs} renderer_pts_us=$ptsUs")
+                }
+            }
+            clippedEditorItem(uri, trim, TrimMode.EXACT)
+        } else {
+            MediaItem.fromUri(uri)
+        }
+        next.setMediaItem(item, startMs)
         next.prepare()
         updateButtons()
     }
@@ -209,6 +230,13 @@ class EditorActivity : ComponentActivity() {
     }
 
     private fun startExport(mode: TrimMode) {
+        val splitGrayscale = filter.isChecked
+        prepareTrim(mode) { source, plan, run ->
+            export(source, plan, mode, splitGrayscale, run)
+        }
+    }
+
+    private fun prepareTrim(mode: TrimMode, onReady: (Uri, TrimPlan, Int) -> Unit) {
         val source = clip ?: return
         val startMs = startField.text.toString().toLongOrNull()
         val endMs = endField.text.toString().toLongOrNull()
@@ -217,7 +245,6 @@ class EditorActivity : ComponentActivity() {
             return
         }
         player?.pause()
-        val splitGrayscale = filter.isChecked
         val run = ++runId
         status.text = "正在检查视频切点…"
         operation = worker.submit {
@@ -225,8 +252,8 @@ class EditorActivity : ComponentActivity() {
             runOnUiThread {
                 if (run != runId || isDestroyed) return@runOnUiThread
                 operation = null
-                planned.onSuccess { plan -> export(source, plan, mode, splitGrayscale, run) }
-                    .onFailure { error -> showFailure(error) }
+                planned.onSuccess { plan -> onReady(source, plan, run) }
+                    .onFailure { error -> status.text = error.message ?: "无法读取源视频。" }
                 updateButtons()
             }
         }
@@ -249,7 +276,10 @@ class EditorActivity : ComponentActivity() {
                     val previous = exported
                     exported = file
                     if (previous != null) {
-                        if (previewUri == Uri.fromFile(previous)) previewUri = source
+                        if (previewUri == Uri.fromFile(previous)) {
+                            previewUri = source
+                            previewTrim = null
+                        }
                         previous.delete()
                     }
                     val elapsed = SystemClock.elapsedRealtime() - started
@@ -289,7 +319,7 @@ class EditorActivity : ComponentActivity() {
         transformer = null
         pendingOutput?.delete()
         pendingOutput = null
-        status.text = "导出已取消。"
+        status.text = "处理已取消。"
         updateButtons()
     }
 
@@ -329,6 +359,7 @@ class EditorActivity : ComponentActivity() {
         val idle = !saving && operation == null && transformer == null
         choose.isEnabled = idle
         previewSource.isEnabled = idle && clip != null
+        previewRange.isEnabled = previewSource.isEnabled
         previewExport.isEnabled = idle && exported != null
         exact.isEnabled = idle && clip != null
         sync.isEnabled = exact.isEnabled && !filter.isChecked

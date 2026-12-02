@@ -19,5 +19,7 @@
 - [实验 07 · 对照裁剪精度](labs/07-trim-precision/README.md)
 - [第 08 篇 · 视频画面怎样经过一段着色器？](articles/08-split-grayscale.md)
 - [实验 08 · 给一半画面去掉色彩](labs/08-split-grayscale/README.md)
+- [第 09 篇 · 预览和导出是同一帧，为什么看起来还是有差别？](articles/09-editor-parity.md)
+- [实验 09 · 对齐预览与导出，测量音画偏差](labs/09-editor-parity/README.md)
 
 实验室目前提供媒体轨道检查、PCM 录制回放、CameraX 帧分析、最小视频解码、Media3 本地播放、多码率 HLS、播放诊断、MP4 裁剪和分屏灰度滤镜。Android Studio 可打开仓库根目录，也可用 JDK 17 和 Android SDK 36 运行 `./gradlew :app:assembleDebug`。命令行实验需要 FFmpeg（含 libx264）和 ffprobe。

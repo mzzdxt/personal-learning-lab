@@ -1,0 +1,20 @@
+#!/usr/bin/env node
+
+const args = process.argv.slice(2);
+if (args[0] === 'devices' && args[1] === '-l') {
+  process.stdout.write('List of devices attached\nbenchmark-device device model:Fixture\n');
+} else if (args[0] === '-s' && args[1] === 'benchmark-device' && args[2] === 'logcat') {
+  let index = 0;
+  const timer = setInterval(() => {
+    let text = '';
+    for (let line = 0; line < 30; line++) {
+      text += 'I/Fixture: line_' + String(index).padStart(4, '0') + ' ' + 'x'.repeat(92) + '\n';
+      index += 1;
+    }
+    process.stdout.write(text);
+    if (index === 1200 && process.env.ELAB_CAPTURE_LIVE !== '1') clearInterval(timer);
+  }, 25);
+} else {
+  process.stderr.write('不支持的实验参数。\n');
+  process.exitCode = 1;
+}

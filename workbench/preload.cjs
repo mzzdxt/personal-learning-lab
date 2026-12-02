@@ -8,6 +8,7 @@ function subscribe(channel, callback) {
 
 contextBridge.exposeInMainWorld('workbench', {
   getDocument: () => ipcRenderer.invoke('document:initial'),
+  ready: () => ipcRenderer.invoke('workspace:ready'),
   open: () => ipcRenderer.invoke('document:open'),
   export: (snapshot) => ipcRenderer.invoke('document:export', snapshot),
   onCommand: (callback) => subscribe('document:command', callback),

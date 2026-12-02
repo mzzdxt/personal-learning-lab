@@ -50,6 +50,8 @@ Electron 是用 HTML、CSS 和 JavaScript 构建桌面应用的框架。Chromium
 
 **动手验收。** 对同一份高频日志样本记录基线和修复后的结果，核对输入、送达、丢弃与淘汰的数量。用一个可复现的测试覆盖故障，并记录性能改善发生在哪个进程、依据是什么。
 
+[第 6 篇正文](../articles/06-performance-and-diagnostics.md) · [实验 06](../labs/06-performance-and-diagnostics/README.md) · [实测记录](../labs/06-performance-and-diagnostics/results.md)
+
 ## 7. 多平台构建、发布与维护
 
 沿一份构建产物讲打包、安装、签名、分批更新和回滚。重点解释开发和安装环境的路径差异、包内资源和外部程序的定位、原生依赖的架构适配，以及应用版本和用户数据版本怎样一起演进。用多平台 CI 验证 Electron 和依赖升级，按 macOS、Windows、Linux 及目标 CPU 架构分别记录构建、安装和关键功能实测。借熟悉的 Android release 构建与签名流程，逐项对照桌面应用包、安装器和更新产物各自的职责。打包工具和安装器在对应平台举例。

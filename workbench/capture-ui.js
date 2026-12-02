@@ -80,7 +80,9 @@ function attachCapture(api, level, filterLogs, exportSnapshot) {
   const unsubscribeEnded = api.onEnded(({ stopped, code, signal, detail }) => {
     state = 'idle';
     const cause = signal ? '信号 ' + signal : '退出码 ' + code;
-    status.textContent = stopped ? '采集已停止。' : '采集中断（' + cause + '）。请检查连接并刷新设备。';
+    if (stopped) status.textContent = '采集已停止。';
+    else if (code === 0) status.textContent = '采集已结束。';
+    else status.textContent = '采集中断（' + cause + '）。请检查连接并刷新设备。';
     if (!stopped && detail) status.textContent += ' ' + detail;
     syncControls();
   });

@@ -3,12 +3,16 @@ const { listDevices, validateAdb } = require('./adb.cjs');
 const { createCapture } = require('./capture.cjs');
 const { createLogDelivery } = require('./log-delivery.cjs');
 
-function bindCapture(window, register, withDialog) {
+function bindCapture(window, register, withDialog, diagnostics) {
   const contents = window.webContents;
+  const windowId = window.id;
   let adbPath = null;
   const delivery = createLogDelivery(
     (batch) => { if (!contents.isDestroyed()) contents.send('capture:batch', batch); },
-    (result) => { if (!contents.isDestroyed()) contents.send('capture:ended', result); },
+    (result) => {
+      void diagnostics.record('capture.ended', { windowId, ...result });
+      if (!contents.isDestroyed()) contents.send('capture:ended', result);
+    },
   );
   const capture = createCapture(delivery);
   const noArgs = (args) => args.length === 0;
@@ -27,7 +31,11 @@ function bindCapture(window, register, withDialog) {
   }));
   register('capture:devices', noArgs, () => listDevices(adbPath));
   register('capture:start', (args) => args.length === 1 && typeof args[0] === 'string'
-    && args[0].length > 0 && args[0].length <= 256, withDialog((serial) => capture.start(adbPath, serial)));
+    && args[0].length > 0 && args[0].length <= 256, withDialog(async (serial) => {
+    const result = await capture.start(adbPath, serial);
+    void diagnostics.record('capture.started', { windowId, adbPid: result.pid });
+    return result;
+  }));
   register('capture:stop', noArgs, () => capture.stop());
   register('capture:ack', (args) => args.length === 1 && Number.isSafeInteger(args[0]),
     (id) => delivery.acknowledge(id));

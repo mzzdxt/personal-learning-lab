@@ -13,6 +13,7 @@
 | [03 · 同一个应用里，哪些页面可以读本地文件？](articles/03-trust-boundary.md) | [隔离日志工作区与文档预览](labs/03-trust-boundary/README.md) |
 | [04 · 点下导出后，继续编辑会改变导出的文件吗？](articles/04-desktop-state-and-files.md) | [用日志工作台验证多窗口、导出与设置迁移](labs/04-desktop-data/README.md) |
 | [05 · 一行 Logcat 怎样到达窗口，关闭后谁来收尾？](articles/05-background-capture.md) | [验证真实 Logcat、批量投递与子进程退出](labs/05-background-capture/README.md) |
+| [06 · 日志窗口为什么卡，崩溃后怎么找到证据？](articles/06-performance-and-diagnostics.md) | [测量日志投递并验证渲染进程恢复](labs/06-performance-and-diagnostics/README.md) |
 
 ## 运行日志工作台
 

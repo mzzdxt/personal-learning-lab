@@ -1,7 +1,9 @@
 const path = require('node:path');
 const { mkdir, readFile } = require('node:fs/promises');
+const { performance } = require('node:perf_hooks');
 const { app, BrowserWindow, dialog, Menu, protocol, session } = require('electron');
 const { bindCapture } = require('./capture-ipc.cjs');
+const { createDiagnostics } = require('./diagnostics.cjs');
 const { isLogPath, maxLogBytes, readLog, replaceFile } = require('./local-files.cjs');
 const { openSettings } = require('./settings.cjs');
 
@@ -16,6 +18,7 @@ const contentPolicy = "default-src 'none'; script-src 'self'; style-src 'self'; 
 const logFilters = [{ name: '日志和文本', extensions: ['log', 'txt'] }];
 const isMac = process.platform === 'darwin';
 const emptyDocument = { name: '未打开文件', text: '' };
+const mainStarted = performance.now();
 
 protocol.registerSchemesAsPrivileged([{ scheme: 'workbench', privileges: { standard: true, secure: true } }]);
 
@@ -45,7 +48,7 @@ function register(contents, channel, validate, handle) {
   });
 }
 
-function createWindowManager(workspaceSession, settings) {
+function createWindowManager(workspaceSession, settings, diagnostics) {
   async function createWindow(document = emptyDocument) {
     const window = new BrowserWindow({
       width: 850,
@@ -59,6 +62,7 @@ function createWindowManager(workspaceSession, settings) {
         nodeIntegration: false,
       },
     });
+    const windowId = window.id;
     const contents = window.webContents;
     contents.on('will-frame-navigate', (event) => event.preventDefault());
     contents.on('will-redirect', (event) => event.preventDefault());
@@ -75,7 +79,27 @@ function createWindowManager(workspaceSession, settings) {
       }
     };
     const noArgs = (args) => args.length === 0;
-    bindCapture(window, (channel, validate, handle) => register(contents, channel, validate, handle), withDialog);
+    bindCapture(window, (channel, validate, handle) => register(contents, channel, validate, handle), withDialog, diagnostics);
+    let pageStarted = performance.now();
+    let pageReady = false;
+    contents.on('did-start-navigation', (event) => {
+      if (event.isMainFrame && !event.isSameDocument) {
+        pageStarted = performance.now();
+        pageReady = false;
+      }
+    });
+    register(contents, 'workspace:ready', noArgs, () => {
+      if (pageReady) return;
+      pageReady = true;
+      void diagnostics.record('window.ready', {
+        windowId, rendererPid: contents.getOSProcessId(),
+        mainMs: Math.round(performance.now() - mainStarted), pageMs: Math.round(performance.now() - pageStarted),
+      });
+    });
+    contents.on('render-process-gone', (_event, { reason, exitCode }) => {
+      void diagnostics.record('renderer.gone', { windowId, reason, exitCode });
+      if (reason !== 'clean-exit' && !window.isDestroyed()) recoverWindow(window);
+    });
     register(contents, 'document:initial', noArgs, () => document);
     register(contents, 'document:open', noArgs, withDialog(async () => {
       const result = await dialog.showOpenDialog(window, {
@@ -115,6 +139,20 @@ function createWindowManager(workspaceSession, settings) {
   }
 
   return { createWindow, openDocument };
+}
+
+async function recoverWindow(window) {
+  try {
+    const result = await dialog.showMessageBox(window, {
+      type: 'warning', message: '工作区页面已退出。', detail: '重新加载会打开原文并重置当前编辑与采集。',
+      buttons: ['重新加载', '关闭窗口'], defaultId: 0, cancelId: 1,
+    });
+    if (window.isDestroyed()) return;
+    if (result.response === 0) await window.loadURL(workspaceUrl);
+    else window.close();
+  } catch (error) {
+    if (!window.isDestroyed()) reportOpenError(error);
+  }
 }
 
 function validExport(args) {
@@ -174,10 +212,15 @@ if (!app.requestSingleInstanceLock({ files: startupFiles })) {
   app.whenReady().then(async () => {
     const userData = app.getPath('userData');
     await mkdir(userData, { recursive: true });
+    const diagnostics = createDiagnostics(path.join(userData, 'diagnostics.jsonl'), {
+      app: app.getVersion(), electron: process.versions.electron,
+      platform: process.platform, arch: process.arch, packaged: app.isPackaged,
+    });
+    void diagnostics.record('app.ready', { mainMs: Math.round(performance.now() - mainStarted) });
     const settings = await openSettings(path.join(userData, 'workbench-settings.json'));
     const workspaceSession = session.fromPartition('log-workbench');
     configureSession(workspaceSession);
-    manager = createWindowManager(workspaceSession, settings);
+    manager = createWindowManager(workspaceSession, settings, diagnostics);
     installMenu(manager);
     if (pendingFiles.length) {
       for (const file of pendingFiles.splice(0)) await manager.openDocument(file).catch(reportOpenError);

@@ -46,4 +46,4 @@ Kotlin 协程里，作用域可以说明谁有权取消任务。这里可以沿�
 | 独立的 Electron 后台 Node 进程 | 用 `utilityProcess`，明确消息接口、启动成本和故障恢复。 |
 | 必须调用现成的本地库或系统接口 | 考虑 Node 原生扩展，并把架构、ABI、构建和发行纳入判断。 |
 
-先在真实负载下量出瓶颈，再决定拆进线程、进程还是原生库。本篇把流、队列和生命周期跑通。下一篇会用相同的输入观察批量投递之后，Event Loop、IPC 和页面重绘各有哪些变化。[Node.js Worker](https://nodejs.org/api/worker_threads.html) · [Electron UtilityProcess](https://www.electronjs.org/docs/latest/api/utility-process)
+先在真实负载下量出瓶颈，再决定拆进线程、进程还是原生库。本篇把流、队列和生命周期跑通。下一篇会用相同的输入观察批量投递之后，事件循环、IPC 和页面更新各有哪些变化。[Node.js Worker](https://nodejs.org/api/worker_threads.html) · [Electron UtilityProcess](https://www.electronjs.org/docs/latest/api/utility-process) · [第 6 篇](06-performance-and-diagnostics.md)

@@ -75,6 +75,7 @@ async function initialize() {
   });
   window.addEventListener('pagehide', unsubscribe, { once: true });
   attachCapture(api.capture, minimumLevel, filterLogs, exportSnapshot);
+  await api.ready();
 }
 
 initialize().catch((error) => {

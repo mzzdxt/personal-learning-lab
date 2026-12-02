@@ -9,6 +9,7 @@
         android:label="音视频实验室"
         android:networkSecurityConfig="@xml/network_security_config"
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        <activity android:name=".EditorActivity" android:exported="false" />
         <activity android:name=".PlaybackActivity" android:exported="false" />
         <activity android:name=".DecodeActivity" android:exported="false" />
         <activity android:name=".CaptureActivity" android:exported="false" />

@@ -64,6 +64,13 @@ class MainActivity : Activity() {
             }
         }
         column.addView(playback, MATCH_PARENT, WRAP_CONTENT)
+        val editor = Button(this).apply {
+            text = "剪辑与特效"
+            setOnClickListener {
+                startActivity(Intent(this@MainActivity, EditorActivity::class.java))
+            }
+        }
+        column.addView(editor, MATCH_PARENT, WRAP_CONTENT)
         column.addView(output, MATCH_PARENT, WRAP_CONTENT)
         setContentView(ScrollView(this).apply { addView(column) })
         savedInstanceState?.getString(SELECTED_VIDEO)?.let { inspect(Uri.parse(it)) }

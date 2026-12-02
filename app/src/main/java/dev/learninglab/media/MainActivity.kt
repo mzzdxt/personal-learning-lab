@@ -71,6 +71,13 @@ class MainActivity : Activity() {
             }
         }
         column.addView(editor, MATCH_PARENT, WRAP_CONTENT)
+        val call = Button(this).apply {
+            text = "实时通话"
+            setOnClickListener {
+                startActivity(Intent(this@MainActivity, CallActivity::class.java))
+            }
+        }
+        column.addView(call, MATCH_PARENT, WRAP_CONTENT)
         column.addView(output, MATCH_PARENT, WRAP_CONTENT)
         setContentView(ScrollView(this).apply { addView(column) })
         savedInstanceState?.getString(SELECTED_VIDEO)?.let { inspect(Uri.parse(it)) }

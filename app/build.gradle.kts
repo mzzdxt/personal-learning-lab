@@ -27,6 +27,7 @@ kotlin {
 
 dependencies {
     implementation("androidx.activity:activity:1.13.0")
+    implementation("io.github.webrtc-sdk:android:150.7871.04")
     val media3Version = "1.8.1"
     implementation("androidx.media3:media3-exoplayer:$media3Version")
     implementation("androidx.media3:media3-exoplayer-hls:$media3Version")

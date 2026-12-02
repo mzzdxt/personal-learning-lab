@@ -5,7 +5,9 @@
   "main": "main.cjs",
   "scripts": {
     "start": "electron .",
-    "verify:desktop": "node ../labs/04-desktop-data/verify.cjs"
+    "verify:desktop": "node ../labs/04-desktop-data/verify.cjs",
+    "test:capture": "node --test ../labs/05-background-capture/capture.test.cjs",
+    "verify:capture": "node ../labs/05-background-capture/verify.cjs"
   },
   "devDependencies": {
     "electron": "45.6.0",

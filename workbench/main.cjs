@@ -1,6 +1,7 @@
 const path = require('node:path');
 const { mkdir, readFile } = require('node:fs/promises');
 const { app, BrowserWindow, dialog, Menu, protocol, session } = require('electron');
+const { bindCapture } = require('./capture-ipc.cjs');
 const { isLogPath, maxLogBytes, readLog, replaceFile } = require('./local-files.cjs');
 const { openSettings } = require('./settings.cjs');
 
@@ -8,6 +9,7 @@ const workspaceUrl = 'workbench://workspace/index.html';
 const assets = new Map([
   [workspaceUrl, ['index.html', 'text/html']],
   ['workbench://workspace/renderer.js', ['renderer.js', 'text/javascript']],
+  ['workbench://workspace/capture-ui.js', ['capture-ui.js', 'text/javascript']],
   ['workbench://workspace/style.css', ['style.css', 'text/css']],
 ]);
 const contentPolicy = "default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'";
@@ -73,6 +75,7 @@ function createWindowManager(workspaceSession, settings) {
       }
     };
     const noArgs = (args) => args.length === 0;
+    bindCapture(window, (channel, validate, handle) => register(contents, channel, validate, handle), withDialog);
     register(contents, 'document:initial', noArgs, () => document);
     register(contents, 'document:open', noArgs, withDialog(async () => {
       const result = await dialog.showOpenDialog(window, {

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Android 日志工作台</title>
     <link rel="stylesheet" href="style.css">
+    <script src="capture-ui.js" defer></script>
     <script src="renderer.js" defer></script>
   </head>
   <body>
@@ -31,6 +32,22 @@
         <pre id="preview" tabindex="0"></pre>
       </section>
       <p id="status" role="status"></p>
+      <section class="capture" aria-labelledby="capture-heading">
+        <h2 id="capture-heading">实时 Logcat</h2>
+        <div class="actions">
+          <button id="choose-adb" type="button">选择 ADB…</button>
+          <button id="refresh-devices" type="button" disabled>刷新设备</button>
+          <label for="device">设备</label>
+          <select id="device" disabled><option value="">请选择设备</option></select>
+          <button id="start-capture" type="button" disabled>开始采集</button>
+          <button id="stop-capture" type="button" disabled>停止采集</button>
+          <button id="export-capture" type="button">导出实时筛选结果…</button>
+        </div>
+        <p id="adb-path">尚未选择 ADB。</p>
+        <p id="capture-status" role="status"></p>
+        <p id="capture-stats"></p>
+        <pre id="capture-preview" tabindex="0" aria-label="筛选后的实时日志"></pre>
+      </section>
     </main>
   </body>
 </html>

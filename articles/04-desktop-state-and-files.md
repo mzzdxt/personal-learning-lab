@@ -38,4 +38,4 @@ await window.workbench.export(snapshot);
 
 键盘和辅助技术也要有入口。工作台用带可见标签的原生 HTML 控件、可见焦点和状态区域。核验时，先用 Tab 找到打开按钮并用 Enter 触发，再编辑和导出。还要检查辅助功能树里能找到「日志文本」「最低级别」「导出筛选结果」和状态区域。拖放、托盘和通知可以沿用相同的窗口归属思路，需要时再接入。[Electron 无障碍](https://www.electronjs.org/docs/latest/tutorial/accessibility)
 
-这一阶段用测试模拟了一行日志在保存期间到达。下一阶段会把输入换成真实的 ADB 日志流，继续验证采集、重连和停止由谁管理。[实验步骤](../labs/04-desktop-data/README.md) · [实测记录](../labs/04-desktop-data/results.md)
+这一阶段用测试模拟了一行日志在保存期间到达。下一阶段会把输入换成真实的 ADB 日志流，继续验证采集、重连和停止由谁管理。[实验步骤](../labs/04-desktop-data/README.md) · [实测记录](../labs/04-desktop-data/results.md) · [第 5 篇](05-background-capture.md)

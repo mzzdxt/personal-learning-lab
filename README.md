@@ -12,6 +12,7 @@
 | [02 · 点了「打开文件」，哪段代码去找操作系统？](articles/02-process-model-and-ipc.md) | [追踪一次文件选择请求](labs/02-file-picker/README.md) |
 | [03 · 同一个应用里，哪些页面可以读本地文件？](articles/03-trust-boundary.md) | [隔离日志工作区与文档预览](labs/03-trust-boundary/README.md) |
 | [04 · 点下导出后，继续编辑会改变导出的文件吗？](articles/04-desktop-state-and-files.md) | [用日志工作台验证多窗口、导出与设置迁移](labs/04-desktop-data/README.md) |
+| [05 · 一行 Logcat 怎样到达窗口，关闭后谁来收尾？](articles/05-background-capture.md) | [验证真实 Logcat、批量投递与子进程退出](labs/05-background-capture/README.md) |
 
 ## 运行日志工作台
 
@@ -22,3 +23,5 @@ cd workbench
 npm ci
 npm start -- ../labs/04-desktop-data/example.log
 ```
+
+实时采集需要 Android SDK Platform-Tools 和一台已授权设备或模拟器。在「实时 Logcat」区域选择 ADB、指定设备并开始采集。[实时采集实验](labs/05-background-capture/README.md)

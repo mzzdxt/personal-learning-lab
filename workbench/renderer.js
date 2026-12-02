@@ -1,5 +1,6 @@
 const openButton = document.querySelector('#open-log');
 const exportButton = document.querySelector('#export-log');
+const captureExportButton = document.querySelector('#export-capture');
 const editor = document.querySelector('#editor');
 const minimumLevel = document.querySelector('#minimum-level');
 const preview = document.querySelector('#preview');
@@ -7,24 +8,26 @@ const statusMessage = document.querySelector('#status');
 const levelOrder = 'VDIWEF';
 const api = window.workbench;
 
-function updatePreview() {
+function filterLogs(text) {
   const minimum = minimumLevel.value;
-  if (!minimum) {
-    preview.textContent = editor.value;
-    return;
-  }
+  if (!minimum) return text;
   const threshold = levelOrder.indexOf(minimum);
-  const lines = editor.value.split('\n').filter((line) => {
+  const lines = text.split('\n').filter((line) => {
     const match = /^([VDIWEF])\//.exec(line);
     return match && levelOrder.indexOf(match[1]) >= threshold;
   });
-  preview.textContent = lines.length ? lines.join('\n') + '\n' : '';
+  return lines.length ? lines.join('\n') + '\n' : '';
+}
+
+function updatePreview() {
+  preview.textContent = filterLogs(editor.value);
 }
 
 async function runCommand(action, messages, failure) {
   if (openButton.disabled) return;
   openButton.disabled = true;
   exportButton.disabled = true;
+  captureExportButton.disabled = true;
   statusMessage.textContent = '';
   try {
     const result = await action();
@@ -35,6 +38,7 @@ async function runCommand(action, messages, failure) {
   } finally {
     openButton.disabled = false;
     exportButton.disabled = false;
+    captureExportButton.disabled = false;
   }
 }
 
@@ -45,7 +49,10 @@ function openLog() {
 }
 
 function exportLog() {
-  const snapshot = preview.textContent;
+  return exportSnapshot(preview.textContent);
+}
+
+function exportSnapshot(snapshot) {
   return runCommand(() => api.export(snapshot), {
     saved: '已导出。', canceled: '已取消导出。', busy: '请先关闭当前对话框。',
     'saved-without-settings': '已导出。导出目录未写入设置。',
@@ -67,6 +74,7 @@ async function initialize() {
     if (command === 'export') exportLog();
   });
   window.addEventListener('pagehide', unsubscribe, { once: true });
+  attachCapture(api.capture, minimumLevel, filterLogs, exportSnapshot);
 }
 
 initialize().catch((error) => {

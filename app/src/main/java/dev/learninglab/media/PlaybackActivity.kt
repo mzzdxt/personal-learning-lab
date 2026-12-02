@@ -1,12 +1,15 @@
 package dev.learninglab.media
 
+import android.app.AlertDialog
 import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.text.InputType
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.widget.Button
+import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.SeekBar
@@ -16,6 +19,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.OptIn
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.MediaItem
+import androidx.media3.common.MimeTypes
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
@@ -29,6 +33,7 @@ class PlaybackActivity : ComponentActivity() {
     private val handler = Handler(Looper.getMainLooper())
     private var player: ExoPlayer? = null
     private var clip: Uri? = null
+    private var isHls = false
     private var savedPositionMs = 0L
     private var trial: SeekTrial? = null
     private var scrubbing = false
@@ -37,6 +42,8 @@ class PlaybackActivity : ComponentActivity() {
     private lateinit var progress: SeekBar
     private lateinit var position: TextView
     private lateinit var choose: Button
+    private lateinit var openHls: Button
+    private lateinit var diagnostics: TextView
     private lateinit var exact: Button
     private lateinit var closest: Button
     private lateinit var status: TextView
@@ -50,18 +57,13 @@ class PlaybackActivity : ComponentActivity() {
     }
 
     private val filePicker = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri != null) {
-            clip = uri
-            savedPositionMs = 0
-            exactResult.text = ""
-            closestResult.text = ""
-            loadPlayer(uri, 0)
-        }
+        if (uri != null) selectSource(uri, hls = false)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         clip = savedInstanceState?.getString(CLIP_URI)?.let(Uri::parse)
+        isHls = savedInstanceState?.getBoolean(IS_HLS) ?: false
         savedPositionMs = savedInstanceState?.getLong(POSITION_MS) ?: 0L
         val inset = (16 * resources.displayMetrics.density).toInt()
         val content = LinearLayout(this).apply {
@@ -69,6 +71,7 @@ class PlaybackActivity : ComponentActivity() {
             setPadding(inset, inset, inset, inset)
         }
         choose = content.addButton("打开本地视频") { filePicker.launch(arrayOf("video/*")) }
+        openHls = content.addButton("打开 HLS") { promptForHls() }
         playerView = PlayerView(this).apply { useController = false }
         content.addView(playerView, MATCH_PARENT, (204 * resources.displayMetrics.density).toInt())
         play = content.addButton("播放") {
@@ -111,7 +114,9 @@ class PlaybackActivity : ComponentActivity() {
         status = TextView(this).apply { text = "打开视频后可以播放、拖动进度条或运行定位对照。" }
         exactResult = TextView(this)
         closestResult = TextView(this)
+        diagnostics = TextView(this)
         content.addView(status)
+        content.addView(diagnostics)
         content.addView(exactResult)
         content.addView(closestResult)
         setContentView(ScrollView(this).apply { addView(content) })
@@ -127,6 +132,7 @@ class PlaybackActivity : ComponentActivity() {
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putString(CLIP_URI, clip?.toString())
+        outState.putBoolean(IS_HLS, isHls)
         outState.putLong(POSITION_MS, player?.currentPosition ?: savedPositionMs)
     }
 
@@ -138,6 +144,43 @@ class PlaybackActivity : ComponentActivity() {
         scrubbing = false
         releasePlayer()
         super.onStop()
+    }
+
+    private fun promptForHls() {
+        val input = EditText(this).apply {
+            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI
+            setSingleLine()
+            setText(if (isHls) clip.toString() else LAB_HLS_URI)
+            setSelection(text.length)
+        }
+        val dialog = AlertDialog.Builder(this)
+            .setTitle("HLS 播放地址")
+            .setView(input)
+            .setNegativeButton("取消", null)
+            .setPositiveButton("打开", null)
+            .create()
+        dialog.setOnShowListener {
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+                val uri = Uri.parse(input.text.toString().trim()).normalizeScheme()
+                val loopback = uri.host in setOf("localhost", "127.0.0.1")
+                if (uri.host.isNullOrBlank() || (uri.scheme != "https" && !(uri.scheme == "http" && loopback))) {
+                    input.error = "请输入 HTTPS 地址，或用本机 HTTP 地址运行实验。"
+                } else {
+                    dialog.dismiss()
+                    selectSource(uri, hls = true)
+                }
+            }
+        }
+        dialog.show()
+    }
+
+    private fun selectSource(uri: Uri, hls: Boolean) {
+        clip = uri
+        isHls = hls
+        savedPositionMs = 0
+        exactResult.text = ""
+        closestResult.text = ""
+        loadPlayer(uri, 0)
     }
 
     private fun beginTrial(parameters: SeekParameters) {
@@ -153,10 +196,16 @@ class PlaybackActivity : ComponentActivity() {
     private fun loadPlayer(uri: Uri, startMs: Long, probe: SeekTrial? = null) {
         releasePlayer()
         status.text = if (probe == null) "正在准备视频…" else "正在准备 0 秒处的对照帧…"
+        diagnostics.text = ""
         val active = ExoPlayer.Builder(this).build()
         player = active
         playerView.player = active
         active.setAudioAttributes(AudioAttributes.DEFAULT, true)
+        if (probe == null) {
+            active.addAnalyticsListener(PlaybackDiagnostics(isHls) { summary ->
+                if (player === active && diagnostics.text.toString() != summary) diagnostics.text = summary
+            })
+        }
         if (probe != null) {
             active.setVideoFrameMetadataListener { ptsUs, _, _, _ ->
                 if (probe.awaitingFrame.compareAndSet(true, false)) {
@@ -180,7 +229,11 @@ class PlaybackActivity : ComponentActivity() {
             override fun onEvents(source: Player, events: Player.Events) {
                 if (player !== active) return
                 if (trial == null && status.text == "正在准备视频…" && active.playbackState == Player.STATE_READY) {
-                    status.text = "视频已准备。可以播放、拖动进度条或运行定位对照。"
+                    status.text = if (isHls) {
+                        "HLS 已准备。点播放观察视频输入与带宽估算。"
+                    } else {
+                        "视频已准备。可以播放、拖动进度条或运行定位对照。"
+                    }
                 }
                 updateButtons()
                 handler.removeCallbacks(progressTick)
@@ -203,7 +256,9 @@ class PlaybackActivity : ComponentActivity() {
                 if (trial != null) finishTrial(message) else status.text = message
             }
         })
-        active.setMediaItem(MediaItem.fromUri(uri), startMs)
+        val item = MediaItem.Builder().setUri(uri)
+        if (isHls) item.setMimeType(MimeTypes.APPLICATION_M3U8)
+        active.setMediaItem(item.build(), startMs)
         active.prepare()
         updateButtons()
     }
@@ -226,8 +281,9 @@ class PlaybackActivity : ComponentActivity() {
 
     private fun updateButtons() {
         choose.isEnabled = trial == null
+        openHls.isEnabled = choose.isEnabled
         val active = player
-        val canProbe = trial == null && active != null && active.isCurrentMediaItemSeekable &&
+        val canProbe = !isHls && trial == null && active != null && active.isCurrentMediaItemSeekable &&
             active.duration > TARGET_MS
         exact.isEnabled = canProbe
         closest.isEnabled = canProbe
@@ -266,6 +322,8 @@ class PlaybackActivity : ComponentActivity() {
 
     private companion object {
         const val CLIP_URI = "clip_uri"
+        const val IS_HLS = "is_hls"
+        const val LAB_HLS_URI = "http://127.0.0.1:8765/master.m3u8"
         const val POSITION_MS = "position_ms"
         const val TARGET_MS = 2400L
     }

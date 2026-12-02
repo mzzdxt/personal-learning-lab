@@ -11,5 +11,7 @@
 - [实验 03 · 跟踪压缩包、解码帧与 Surface](labs/03-decode-to-surface/README.md)
 - [第 04 篇 · 拖到 2.4 秒，为什么画面会停在第 2 秒？](articles/04-local-playback-seek.md)
 - [实验 04 · 对比精确定位与就近关键帧定位](labs/04-local-playback-seek/README.md)
+- [第 05 篇 · 同一个网络视频，为什么能切换清晰度？](articles/05-hls-adaptation.md)
+- [实验 05 · 让 HLS 在三档清晰度之间切换](labs/05-hls-adaptation/README.md)
 
-实验室目前提供媒体轨道检查、PCM 录制回放、CameraX 帧分析、最小视频解码和 Media3 本地播放。Android Studio 可打开仓库根目录，也可用 JDK 17 和 Android SDK 36 运行 `./gradlew :app:assembleDebug`。命令行实验需要 FFmpeg（含 libx264）和 ffprobe。
+实验室目前提供媒体轨道检查、PCM 录制回放、CameraX 帧分析、最小视频解码、Media3 本地播放和多码率 HLS。Android Studio 可打开仓库根目录，也可用 JDK 17 和 Android SDK 36 运行 `./gradlew :app:assembleDebug`。命令行实验需要 FFmpeg（含 libx264）和 ffprobe。

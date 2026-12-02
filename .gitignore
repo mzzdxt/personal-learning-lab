@@ -6,3 +6,4 @@ local.properties
 /labs/01-inspect-mp4/out/
 /labs/02-capture-samples/out/
 /labs/03-decode-to-surface/out/
+/labs/05-hls-adaptation/out/

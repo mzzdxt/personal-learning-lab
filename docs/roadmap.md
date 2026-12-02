@@ -26,6 +26,8 @@ Electron 是用 HTML、CSS 和 JavaScript 构建桌面应用的框架。Chromium
 
 **动手验收。** 对允许的页面请求、来源不符的请求和参数无效的请求写出可重复的检查。发布构建复查窗口配置、页面来源和权限设置。[Electron 安全指南](https://www.electronjs.org/docs/latest/tutorial/security)
 
+[第 3 篇正文](../articles/03-trust-boundary.md) · [实验 03](../labs/03-trust-boundary/README.md) · [实测记录](../labs/03-trust-boundary/results.md)
+
 ## 4. 桌面交互、状态与本地数据
 
 用打开、编辑和导出一份文件串起应用结构。从 Android 的系统文件选择器出发，对照桌面窗口如何发起选择、接收结果和处理取消。讲清界面状态、共享状态和持久化数据分别由谁管理，以及遇到取消、写入失败、窗口重开和旧版本数据时怎样恢复。菜单、快捷键、文件关联和单实例放进同一条操作路径。拖放、托盘、通知、输入法和高 DPI 随界面验收简述。涉及网络功能时，再介绍会话隔离、凭据存储、代理和离线处理。

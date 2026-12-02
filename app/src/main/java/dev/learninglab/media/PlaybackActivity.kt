@@ -32,6 +32,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 class PlaybackActivity : ComponentActivity() {
     private val handler = Handler(Looper.getMainLooper())
     private var player: ExoPlayer? = null
+    private var playbackDiagnostics: PlaybackDiagnostics? = null
     private var clip: Uri? = null
     private var isHls = false
     private var savedPositionMs = 0L
@@ -52,6 +53,7 @@ class PlaybackActivity : ComponentActivity() {
     private val progressTick = object : Runnable {
         override fun run() {
             updateProgress()
+            playbackDiagnostics?.publish()
             if (player?.isPlaying == true) handler.postDelayed(this, 250)
         }
     }
@@ -202,9 +204,11 @@ class PlaybackActivity : ComponentActivity() {
         playerView.player = active
         active.setAudioAttributes(AudioAttributes.DEFAULT, true)
         if (probe == null) {
-            active.addAnalyticsListener(PlaybackDiagnostics(isHls) { summary ->
+            val listener = PlaybackDiagnostics(isHls) { summary ->
                 if (player === active && diagnostics.text.toString() != summary) diagnostics.text = summary
-            })
+            }
+            playbackDiagnostics = listener
+            active.addAnalyticsListener(listener)
         }
         if (probe != null) {
             active.setVideoFrameMetadataListener { ptsUs, _, _, _ ->
@@ -274,6 +278,7 @@ class PlaybackActivity : ComponentActivity() {
     private fun releasePlayer() {
         val previous = player
         player = null
+        playbackDiagnostics = null
         playerView.player = null
         previous?.release()
         handler.removeCallbacks(progressTick)

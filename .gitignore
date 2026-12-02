@@ -7,3 +7,4 @@ local.properties
 /labs/02-capture-samples/out/
 /labs/03-decode-to-surface/out/
 /labs/05-hls-adaptation/out/
+/labs/06-playback-stalls/out/

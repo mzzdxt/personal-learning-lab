@@ -6,6 +6,7 @@ from dataclasses import dataclass, field
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
+import os
 import re
 from threading import Lock
 from time import monotonic
@@ -35,7 +36,8 @@ class RequestError(Exception):
 
 
 class Rooms:
-    def __init__(self):
+    def __init__(self, turn=None):
+        self.turn = turn
         self.lock = Lock()
         self.rooms = {}
         self.peers = {}
@@ -46,9 +48,11 @@ class Rooms:
             if now - peer.seen_at > 60:
                 self.leave(peer)
 
-    def join(self, room):
+    def join(self, room, use_relay):
         if not isinstance(room, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,32}", room):
             raise RequestError(HTTPStatus.BAD_REQUEST, "use 1–32 ASCII letters, digits, _ or -")
+        if use_relay and self.turn is None:
+            raise RequestError(HTTPStatus.BAD_REQUEST, "TURN is not configured on this signaling server")
         members = self.rooms.setdefault(room, [])
         if len(members) == 2:
             raise RequestError(HTTPStatus.CONFLICT, "room already has two peers")
@@ -59,7 +63,10 @@ class Rooms:
             members[0].post({"type": "ready"})
         role = "offerer" if len(members) == 1 else "answerer"
         print(f"room={room} event=join role={role}", flush=True)
-        return {"token": peer.token, "role": role}
+        result = {"token": peer.token, "role": role}
+        if use_relay:
+            result["turn"] = self.turn
+        return result
 
     def find(self, token):
         peer = self.peers.get(token)
@@ -109,6 +116,7 @@ class Handler(BaseHTTPRequestHandler):
     def dispatch(self):
         request = urlsplit(self.path)
         try:
+            data = self.read_json() if self.command == "POST" else None
             with self.rooms.lock:
                 self.rooms.prune()
                 if self.command == "GET" and request.path == "/health":
@@ -119,9 +127,8 @@ class Handler(BaseHTTPRequestHandler):
                     after = int(query.get("after", ["0"])[0])
                     response = self.rooms.poll(peer, after)
                 elif self.command == "POST" and request.path in {"/join", "/signal", "/leave"}:
-                    data = self.read_json()
                     if request.path == "/join":
-                        response = self.rooms.join(data.get("room"))
+                        response = self.rooms.join(data.get("room"), data.get("relay") is True)
                     else:
                         peer = self.rooms.find(data.get("token", ""))
                         response = (self.rooms.leave(peer) if request.path == "/leave"
@@ -161,7 +168,17 @@ class Handler(BaseHTTPRequestHandler):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8766)
+    parser.add_argument("--turn-url", help="TURN URL reachable from both Android devices")
     args = parser.parse_args()
+    if args.turn_url:
+        password = os.environ.get("MEDIA_LAB_TURN_PASSWORD")
+        if not password or not args.turn_url.startswith(("turn:", "turns:")):
+            parser.error("set MEDIA_LAB_TURN_PASSWORD and provide a turn: or turns: URL")
+        Handler.rooms = Rooms({
+            "url": args.turn_url,
+            "username": os.environ.get("MEDIA_LAB_TURN_USER", "media-lab"),
+            "password": password,
+        })
     with ThreadingHTTPServer(("127.0.0.1", args.port), Handler) as server:
         print(f"signaling=http://127.0.0.1:{args.port}", flush=True)
         server.serve_forever()

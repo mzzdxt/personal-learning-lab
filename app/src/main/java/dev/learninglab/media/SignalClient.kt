@@ -11,7 +11,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 
 internal class SignalClient(
     private val endpoint: String,
-    private val onJoined: (String) -> Unit,
+    private val onJoined: (JSONObject) -> Unit,
     private val onSignal: (JSONObject) -> Unit,
     private val onFailure: (String) -> Unit,
 ) {
@@ -22,13 +22,12 @@ internal class SignalClient(
     private var received = 0L
     private var missedPolls = 0
 
-    fun join(room: String) {
+    fun join(room: String, relayOnly: Boolean) {
         io.execute {
             try {
-                val joined = request("/join", JSONObject().put("room", room))
+                val joined = request("/join", JSONObject().put("room", room).put("relay", relayOnly))
                 token = joined.getString("token")
-                val role = joined.getString("role")
-                deliver { onJoined(role) }
+                deliver { onJoined(joined) }
                 if (!closed.get()) io.scheduleWithFixedDelay(::poll, 0, 350, TimeUnit.MILLISECONDS)
             } catch (error: Exception) {
                 failure(error)

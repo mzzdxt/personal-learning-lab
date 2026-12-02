@@ -23,5 +23,7 @@
 - [实验 09 · 对齐预览与导出，测量音画偏差](labs/09-editor-parity/README.md)
 - [第 10 篇 · 两台 Android 怎样建立一对一通话？](articles/10-webrtc-call.md)
 - [实验 10 · 建立并结束一对一通话](labs/10-webrtc-call/README.md)
+- [第 11 篇 · 为什么能交换信令，却不一定能通话？](articles/11-ice-turn.md)
+- [实验 11 · 核对 ICE 直连与 TURN 中继](labs/11-ice-turn/README.md)
 
 实验室目前提供媒体轨道检查、PCM 录制回放、CameraX 帧分析、最小视频解码、Media3 本地播放、多码率 HLS、播放诊断、MP4 裁剪、分屏灰度滤镜和一对一 WebRTC 通话。Android Studio 可打开仓库根目录，也可用 JDK 17 和 Android SDK 36 运行 `./gradlew :app:assembleDebug`。命令行实验需要 FFmpeg（含 libx264）和 ffprobe。

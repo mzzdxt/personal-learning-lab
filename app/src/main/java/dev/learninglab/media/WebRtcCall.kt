@@ -16,6 +16,7 @@ import org.webrtc.DefaultVideoDecoderFactory
 import org.webrtc.DefaultVideoEncoderFactory
 import org.webrtc.EglBase
 import org.webrtc.IceCandidate
+import org.webrtc.IceCandidateErrorEvent
 import org.webrtc.MediaConstraints
 import org.webrtc.MediaStream
 import org.webrtc.PeerConnection
@@ -35,6 +36,7 @@ internal class WebRtcCall(
     private val localView: SurfaceViewRenderer,
     private val remoteView: SurfaceViewRenderer,
     endpoint: String,
+    private val relayOnly: Boolean,
     private val status: (String) -> Unit,
     private val stats: (String) -> Unit,
     private val ended: (String) -> Unit,
@@ -42,11 +44,7 @@ internal class WebRtcCall(
     private val main = Handler(Looper.getMainLooper())
     private val signaling = SignalClient(
         endpoint,
-        onJoined = { role ->
-            offerer = role == "offerer"
-            Log.i(TAG, "joined role=$role")
-            status(if (offerer) "等待另一端加入…" else "已入房，等待 Offer…")
-        },
+        onJoined = ::onJoined,
         onSignal = { signal ->
             runCatching { receive(signal) }.onFailure { fail("无法处理信令消息。") }
         },
@@ -64,6 +62,7 @@ internal class WebRtcCall(
     private var localAudio: AudioTrack? = null
     private var remoteVideo: VideoTrack? = null
     private var previousAudioMode: Int? = null
+    private var reportedPath: String? = null
     private var offerer = false
     private var offerStarted = false
     private var hasRemoteDescription = false
@@ -77,7 +76,22 @@ internal class WebRtcCall(
     }
 
     fun start(room: String) {
+        signaling.join(room, relayOnly)
+    }
+
+    private fun onJoined(joined: JSONObject) {
         try {
+            val role = joined.getString("role")
+            offerer = role == "offerer"
+            val turn = if (relayOnly) joined.getJSONObject("turn") else null
+            val iceServers = if (turn != null) {
+                listOf(PeerConnection.IceServer.builder(turn.getString("url"))
+                    .setUsername(turn.getString("username"))
+                    .setPassword(turn.getString("password"))
+                    .createIceServer())
+            } else {
+                emptyList()
+            }
             initializeFactory(context)
             val eglBase = EglBase.create().also { egl = it }
             val eglContext = eglBase.eglBaseContext
@@ -88,7 +102,8 @@ internal class WebRtcCall(
                 .setVideoEncoderFactory(DefaultVideoEncoderFactory(eglContext, true, true))
                 .setVideoDecoderFactory(DefaultVideoDecoderFactory(eglContext))
                 .createPeerConnectionFactory().also { factory = it }
-            val config = PeerConnection.RTCConfiguration(emptyList()).apply {
+            val config = PeerConnection.RTCConfiguration(iceServers).apply {
+                if (relayOnly) iceTransportsType = PeerConnection.IceTransportsType.RELAY
                 sdpSemantics = PeerConnection.SdpSemantics.UNIFIED_PLAN
             }
             val connection = checkNotNull(rtcFactory.createPeerConnection(config, observer()))
@@ -99,7 +114,8 @@ internal class WebRtcCall(
             val microphone = rtcFactory.createAudioSource(MediaConstraints()).also { audioSource = it }
             val audio = rtcFactory.createAudioTrack("microphone", microphone).also { localAudio = it }
             checkNotNull(connection.addTrack(audio, listOf("local")))
-            signaling.join(room)
+            Log.i(TAG, "joined role=$role")
+            status(if (offerer) "等待另一端加入…" else "已入房，等待 Offer…")
         } catch (error: Exception) {
             fail(error.message ?: "无法启动相机或 WebRTC。")
         }
@@ -195,7 +211,13 @@ internal class WebRtcCall(
         }), SessionDescription(type, sdp))
     }
 
+    private fun logCandidate(side: String, candidate: IceCandidate) {
+        val type = CANDIDATE_TYPE.find(candidate.sdp)?.groupValues?.get(1) ?: "unknown"
+        Log.i(TAG, "candidate side=$side type=$type")
+    }
+
     private fun addCandidate(candidate: IceCandidate) {
+        logCandidate("remote", candidate)
         if (peer?.addIceCandidate(candidate) == false) {
             Log.w(TAG, "candidate_rejected")
         }
@@ -233,12 +255,17 @@ internal class WebRtcCall(
 
         override fun onIceCandidate(candidate: IceCandidate) {
             onMain {
+                logCandidate("local", candidate)
                 signaling.send(JSONObject()
                     .put("type", "ice")
                     .put("mid", candidate.sdpMid ?: JSONObject.NULL)
                     .put("index", candidate.sdpMLineIndex)
                     .put("candidate", candidate.sdp))
             }
+        }
+
+        override fun onIceCandidateError(event: IceCandidateErrorEvent) {
+            onMain { Log.w(TAG, "ice_candidate_error code=${event.errorCode}") }
         }
 
         override fun onSignalingChange(state: PeerConnection.SignalingState) = Unit
@@ -278,7 +305,14 @@ internal class WebRtcCall(
         val outAudio = bytes("outbound-rtp", "audio", "bytesSent")
         val outVideo = bytes("outbound-rtp", "video", "bytesSent")
         Log.i(TAG, "media in_audio=$inAudio out_audio=$outAudio in_video=$inVideo out_video=$outVideo")
-        stats("接收 · 音频 $inAudio B / 视频 $inVideo B\n发送 · 音频 $outAudio B / 视频 $outVideo B")
+        val selected = report.selectedIcePath()
+        val route = selected?.description
+        if (selected != null && route != reportedPath) {
+            reportedPath = route
+            Log.i(TAG, "ice_selected local=${selected.localType} remote=${selected.remoteType} protocol=${selected.protocol}")
+        }
+        stats("接收 · 音频 $inAudio B / 视频 $inVideo B\n发送 · 音频 $outAudio B / 视频 $outVideo B" +
+            "\nICE · ${route ?: "正在确认候选对"}")
     }
 
     private fun onMain(action: () -> Unit) {
@@ -292,6 +326,7 @@ internal class WebRtcCall(
 
     private companion object {
         const val TAG = "MediaLabCall"
+        val CANDIDATE_TYPE = Regex(" typ ([a-z]+)(?: |$)")
         var initialized = false
 
         fun initializeFactory(context: Context) {

@@ -8,6 +8,7 @@ import android.text.InputType
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.widget.Button
+import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ScrollView
@@ -20,6 +21,7 @@ class CallActivity : ComponentActivity() {
     private var call: WebRtcCall? = null
     private lateinit var server: EditText
     private lateinit var room: EditText
+    private lateinit var relayOnly: CheckBox
     private lateinit var status: TextView
     private lateinit var metrics: TextView
     private lateinit var join: Button
@@ -44,6 +46,11 @@ class CallActivity : ComponentActivity() {
             InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI,
         )
         room = content.field("房间", savedInstanceState?.getString(ROOM) ?: "lab", InputType.TYPE_CLASS_TEXT)
+        relayOnly = CheckBox(this).apply {
+            text = "仅 TURN 中继"
+            isChecked = savedInstanceState?.getBoolean(RELAY_ONLY) ?: false
+        }
+        content.addView(relayOnly)
         val actions = LinearLayout(this)
         join = actions.action("加入房间") {
             if (canCapture()) joinRoom() else permissions.launch(CAPTURE_PERMISSIONS)
@@ -69,6 +76,7 @@ class CallActivity : ComponentActivity() {
         super.onSaveInstanceState(outState)
         outState.putString(SERVER, server.text.toString())
         outState.putString(ROOM, room.text.toString())
+        outState.putBoolean(RELAY_ONLY, relayOnly.isChecked)
     }
 
     override fun onStop() {
@@ -96,10 +104,10 @@ class CallActivity : ComponentActivity() {
             room.error = "使用 1–32 个英文字母、数字、下划线或连字符。"
             return
         }
-        status.text = "正在打开相机和麦克风…"
+        status.text = "正在加入房间…"
         metrics.text = ""
         val next = WebRtcCall(
-            applicationContext, local, remote, endpoint.toString(),
+            applicationContext, local, remote, endpoint.toString(), relayOnly.isChecked,
             status = { status.text = it },
             stats = { metrics.text = it },
             ended = ::endCall,
@@ -123,6 +131,7 @@ class CallActivity : ComponentActivity() {
         hangup.isEnabled = active
         server.isEnabled = !active
         room.isEnabled = !active
+        relayOnly.isEnabled = !active
     }
 
     private fun LinearLayout.field(label: String, value: String, type: Int): EditText {
@@ -157,5 +166,6 @@ class CallActivity : ComponentActivity() {
         val CAPTURE_PERMISSIONS = arrayOf(Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO)
         const val SERVER = "server"
         const val ROOM = "room"
+        const val RELAY_ONLY = "relay_only"
     }
 }

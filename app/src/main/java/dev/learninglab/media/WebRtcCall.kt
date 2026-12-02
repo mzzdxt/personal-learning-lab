@@ -63,6 +63,7 @@ internal class WebRtcCall(
     private var remoteVideo: VideoTrack? = null
     private var previousAudioMode: Int? = null
     private var reportedPath: String? = null
+    private val qualityTracker = RtcQualityTracker()
     private var offerer = false
     private var offerStarted = false
     private var hasRemoteDescription = false
@@ -311,8 +312,10 @@ internal class WebRtcCall(
             reportedPath = route
             Log.i(TAG, "ice_selected local=${selected.localType} remote=${selected.remoteType} protocol=${selected.protocol}")
         }
+        val quality = qualityTracker.sample(report, selected)
+        Log.i(TAG, quality.logLine())
         stats("接收 · 音频 $inAudio B / 视频 $inVideo B\n发送 · 音频 $outAudio B / 视频 $outVideo B" +
-            "\nICE · ${route ?: "正在确认候选对"}")
+            "\nICE · ${route ?: "正在确认候选对"}\n${quality.label()}")
     }
 
     private fun onMain(action: () -> Unit) {

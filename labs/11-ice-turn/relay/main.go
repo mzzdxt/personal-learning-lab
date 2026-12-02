@@ -16,6 +16,7 @@ func main() {
 	listen := flag.String("listen", "", "TURN listen address on the development machine")
 	transport := flag.String("transport", "tcp", "TURN client transport: tcp or udp")
 	relay := flag.String("relay-ip", "", "development machine IPv4 address for relay allocations")
+	profile := flag.String("profile", "", "optional JSON file for simulating conditions on relay UDP traffic")
 	flag.Parse()
 
 	ip := net.ParseIP(*relay).To4()
@@ -29,7 +30,18 @@ func main() {
 	}
 	const realm = "android-media-lab"
 	key := turn.GenerateAuthKey(user, realm, password)
-	generator := &turn.RelayAddressGeneratorStatic{RelayAddress: ip, Address: ip.String()}
+	var generator turn.RelayAddressGenerator = &turn.RelayAddressGeneratorStatic{RelayAddress: ip, Address: ip.String()}
+	done := make(chan struct{})
+	if *profile != "" {
+		shaper := &relayShaper{RelayAddressGenerator: generator}
+		initial, err := readProfile(*profile)
+		if err != nil {
+			log.Fatal(err)
+		}
+		shaper.setProfile(initial)
+		go shaper.watch(*profile, initial, done)
+		generator = shaper
+	}
 	allowPeer := func(_ net.Addr, peerIP net.IP) bool {
 		return ip.Equal(peerIP)
 	}
@@ -71,6 +83,7 @@ func main() {
 	stop := make(chan os.Signal, 1)
 	signal.Notify(stop, os.Interrupt, syscall.SIGTERM)
 	<-stop
+	close(done)
 	if err := server.Close(); err != nil {
 		log.Print(err)
 	}

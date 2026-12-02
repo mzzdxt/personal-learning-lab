@@ -11,3 +11,14 @@
 | [01 · Electron 是什么？一张网页怎样进入桌面窗口？](articles/01-what-is-electron.md) | [从空目录打开第一个窗口](labs/01-first-window/README.md) |
 | [02 · 点了「打开文件」，哪段代码去找操作系统？](articles/02-process-model-and-ipc.md) | [追踪一次文件选择请求](labs/02-file-picker/README.md) |
 | [03 · 同一个应用里，哪些页面可以读本地文件？](articles/03-trust-boundary.md) | [隔离日志工作区与文档预览](labs/03-trust-boundary/README.md) |
+| [04 · 点下导出后，继续编辑会改变导出的文件吗？](articles/04-desktop-state-and-files.md) | [用日志工作台验证多窗口、导出与设置迁移](labs/04-desktop-data/README.md) |
+
+## 运行日志工作台
+
+使用 Node.js 22.12 或更新版本。在仓库根目录运行：
+
+```bash
+cd workbench
+npm ci
+npm start -- ../labs/04-desktop-data/example.log
+```

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Android 日志工作台</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="renderer.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Android 日志工作台</h1>
+        <p id="document-name"></p>
+      </header>
+      <div class="actions">
+        <button id="open-log" type="button">打开日志…</button>
+        <label for="minimum-level">最低级别</label>
+        <select id="minimum-level">
+          <option value="">全部</option>
+          <option value="I">Info</option>
+          <option value="W">Warn</option>
+          <option value="E">Error</option>
+        </select>
+        <button id="export-log" type="button">导出筛选结果…</button>
+      </div>
+      <label for="editor">日志文本</label>
+      <textarea id="editor" rows="10" spellcheck="false"></textarea>
+      <section aria-labelledby="preview-heading">
+        <h2 id="preview-heading">筛选预览</h2>
+        <pre id="preview" tabindex="0"></pre>
+      </section>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>

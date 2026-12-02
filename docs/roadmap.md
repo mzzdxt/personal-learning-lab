@@ -34,6 +34,8 @@ Electron 是用 HTML、CSS 和 JavaScript 构建桌面应用的框架。Chromium
 
 **动手验收。** 从文件管理器打开文档，用键盘完成编辑与保存。检查辅助技术能否读出控件和反馈。对工作台验证采集继续进行时导出的是点击时的筛选结果，取消或保存失败时原有数据仍可用。用一份旧配置演练升级与恢复。[Electron 菜单](https://www.electronjs.org/docs/latest/tutorial/menus)
 
+[第 4 篇正文](../articles/04-desktop-state-and-files.md) · [实验 04](../labs/04-desktop-data/README.md) · [实测记录](../labs/04-desktop-data/results.md)
+
 ## 5. 后台任务、流式数据与资源管理
 
 用实时 Logcat 讲一条完整的数据链。主进程启动 ADB，接收字节流，把它解码成行，按负载批量送到窗口。重点是任务归属、取消、背压和资源清理。借用 Kotlin 协程中按作用域理解取消的经验，进一步追踪停止请求怎样抵达 ADB 子进程，并核对它是否真正退出。用同一个任务说明什么时候考虑 Worker、`utilityProcess`、外部程序或原生扩展。设备状态和日志格式依托工作台介绍。

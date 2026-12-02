@@ -1,0 +1,14 @@
+{
+  "name": "android-log-workbench",
+  "version": "0.1.0",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "verify:desktop": "node ../labs/04-desktop-data/verify.cjs"
+  },
+  "devDependencies": {
+    "electron": "45.6.0",
+    "playwright-core": "1.65.2"
+  }
+}

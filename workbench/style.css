@@ -1,0 +1,27 @@
+:root {
+  color-scheme: light dark;
+  font: 15px system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+body { margin: 0; }
+main { max-width: 920px; margin: 24px auto; padding: 0 24px; }
+header { margin-bottom: 20px; }
+h1 { font-size: 1.5rem; margin-bottom: 2px; }
+h2 { font-size: 1rem; }
+#document-name { margin-top: 0; overflow-wrap: anywhere; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 20px; }
+button, select { font: inherit; min-height: 32px; }
+textarea, pre {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid GrayText;
+  border-radius: 4px;
+  font: 13px/1.55 ui-monospace, monospace;
+}
+pre { min-height: 86px; max-height: 220px; overflow: auto; white-space: pre-wrap; }
+textarea { resize: vertical; }
+:focus-visible { outline: 2px solid Highlight; outline-offset: 3px; }
+#status { min-height: 1.5em; }

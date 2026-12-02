@@ -11,6 +11,7 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.transformer.Codec
 import androidx.media3.transformer.DefaultEncoderFactory
 import androidx.media3.transformer.EditedMediaItem
+import androidx.media3.transformer.Effects
 import androidx.media3.transformer.ExportResult
 import androidx.media3.transformer.Transformer
 
@@ -51,14 +52,14 @@ internal fun findTrimPlan(context: Context, uri: Uri, startUs: Long, endUs: Long
 }
 
 @OptIn(UnstableApi::class)
-internal fun trimItem(uri: Uri, plan: TrimPlan, mode: TrimMode): EditedMediaItem {
+internal fun trimItem(uri: Uri, plan: TrimPlan, mode: TrimMode, splitGrayscale: Boolean): EditedMediaItem {
     val clip = MediaItem.ClippingConfiguration.Builder()
         .setStartPositionUs(plan.startUs)
         .setEndPositionUs(plan.endUs)
         .setStartsAtKeyFrame(mode == TrimMode.SYNC)
         .build()
     val item = MediaItem.Builder().setUri(uri).setClippingConfiguration(clip).build()
-    return EditedMediaItem.Builder(item).build()
+    return EditedMediaItem.Builder(item).setEffects(Effects(emptyList(), editorEffects(splitGrayscale))).build()
 }
 
 @OptIn(UnstableApi::class)

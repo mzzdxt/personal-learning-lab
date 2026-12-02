@@ -22,7 +22,7 @@ adb push labs/01-inspect-mp4/out/flash-tone.mp4 /sdcard/Download/
 ```
 
 1. 从 App 首页进入「剪辑与特效」，选择 `flash-tone.mp4`，保留起止值 2400 与 4400。
-2. 点击「关键帧裁剪」，查看计划起点、Transformer 报告的音视频处理路径、导出耗时、时长和大小。可用「预览最近导出」播放结果。用「保存 MP4」另存为 `android-sync.mp4`。
+2. 点击「关键帧裁剪」，查看计划起点、Transformer 报告的音视频处理路径、导出耗时、时长和大小。可用「预览导出」播放结果。用「保存 MP4」另存为 `android-sync.mp4`。
 3. 点击「精确裁剪」，检查同样的指标，另存为 `android-exact.mp4`。
 4. 若将两个文件保存到了设备的 Download 目录，可拉回电脑重新识别首帧。
 

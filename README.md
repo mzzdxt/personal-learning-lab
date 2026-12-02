@@ -17,5 +17,7 @@
 - [实验 06 · 定位一次播放卡顿](labs/06-playback-stalls/README.md)
 - [第 07 篇 · 同一段视频裁两次，为什么一次更快、一次更准？](articles/07-trim-precision.md)
 - [实验 07 · 对照裁剪精度](labs/07-trim-precision/README.md)
+- [第 08 篇 · 视频画面怎样经过一段着色器？](articles/08-split-grayscale.md)
+- [实验 08 · 给一半画面去掉色彩](labs/08-split-grayscale/README.md)
 
-实验室目前提供媒体轨道检查、PCM 录制回放、CameraX 帧分析、最小视频解码、Media3 本地播放、多码率 HLS、播放诊断和 MP4 裁剪导出。Android Studio 可打开仓库根目录，也可用 JDK 17 和 Android SDK 36 运行 `./gradlew :app:assembleDebug`。命令行实验需要 FFmpeg（含 libx264）和 ffprobe。
+实验室目前提供媒体轨道检查、PCM 录制回放、CameraX 帧分析、最小视频解码、Media3 本地播放、多码率 HLS、播放诊断、MP4 裁剪和分屏灰度滤镜。Android Studio 可打开仓库根目录，也可用 JDK 17 和 Android SDK 36 运行 `./gradlew :app:assembleDebug`。命令行实验需要 FFmpeg（含 libx264）和 ffprobe。

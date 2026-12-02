@@ -9,3 +9,4 @@ local.properties
 /labs/05-hls-adaptation/out/
 /labs/06-playback-stalls/out/
 /labs/07-trim-precision/out/
+/labs/08-split-grayscale/out/

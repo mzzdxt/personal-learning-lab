@@ -17,6 +17,8 @@
 | [07 · 打包后找不到 ADB，升级和回退怎么验？](articles/07-build-release-and-rollback.md) | [打包、安装和双版本恢复演练](labs/07-release/README.md) |
 | [08 · 同一个桌面需求，什么时候选 Electron，什么时候选原生？](articles/08-choosing-a-desktop-stack.md) | [比较三种桌面实现并写出选型记录](labs/08-framework-choice/README.md) |
 
+[综合演练 · 复现并修复采集故障，从旧版到发布和回退](labs/09-capstone/README.md) · [实测记录](labs/09-capstone/results.md)
+
 ## 运行日志工作台
 
 使用 Node.js 22.12 或更新版本。在仓库根目录运行：

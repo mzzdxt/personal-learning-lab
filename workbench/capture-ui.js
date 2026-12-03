@@ -17,6 +17,7 @@ function attachCapture(api, level, filterLogs, exportSnapshot) {
   let adbPath = null;
   let loading = true;
   let state = 'idle';
+  let replaceOnBatch = false;
 
   function syncControls() {
     choose.disabled = loading || state !== 'idle';
@@ -60,10 +61,16 @@ function attachCapture(api, level, filterLogs, exportSnapshot) {
 
   function displayLines() {
     preview.textContent = filterLogs(history.length ? history.join('\n') + '\n' : '');
-    stats.textContent = '已接收 ' + received + ' 行 · 交付前丢弃 ' + dropped + ' 行 · 界面淘汰 ' + removed + ' 行';
+    const previous = replaceOnBatch && history.length > 0 ? '上次采集 · ' : '';
+    stats.textContent = previous + '已接收 ' + received + ' 行 · 交付前丢弃 ' + dropped + ' 行 · 界面淘汰 ' + removed + ' 行';
   }
 
   const unsubscribeBatch = api.onBatch(({ id, lines, dropped: lost }) => {
+    if (replaceOnBatch) {
+      replaceOnBatch = false;
+      history.length = 0;
+      chars = received = dropped = removed = 0;
+    }
     received += lines.length;
     dropped += lost;
     for (const line of lines) {
@@ -101,8 +108,7 @@ function attachCapture(api, level, filterLogs, exportSnapshot) {
   device.addEventListener('change', syncControls);
   start.addEventListener('click', async () => {
     state = 'starting';
-    history.length = 0;
-    chars = received = dropped = removed = 0;
+    replaceOnBatch = true;
     displayLines();
     syncControls();
     status.textContent = '正在启动采集…';

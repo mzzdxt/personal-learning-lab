@@ -18,20 +18,23 @@ npm run build:release
 在产物对应的系统与架构上运行以下命令。例子是 Intel macOS，可按上一步实际目录替换路径。
 
 ```bash
-npm run verify:package -- out/releases/0.2.0/darwin-x64/release.json
+version=$(node -p 'require("./package.json").version')
+npm run verify:package -- "out/releases/$version/darwin-x64/release.json"
 ```
 
 这个核验会先验证归档、解包并安装到临时目录，再用一个干净用户配置启动它。它检查 `isPackaged`、版本、架构和 ASAR，并用固定日志程序跑通采集与导出。Linux 在无桌面会话时通过 `xvfb-run -a` 启动核验。Windows 用 PowerShell 5.1 将[测试 ADB 源码](fixture/Adb.cs)编成 `adb.exe`，然后把绝对路径作为 `verify:package` 的第二个参数。[矩阵流程](../../.github/workflows/electron-workbench.yml)
 
-## 2. 生成真实旧版
+## 2. 生成演练使用的两个版本
 
-Intel Mac 的例子如下。在 `workbench` 目录运行。`14e71f2` 是第 6 篇完成时的提交，其中工作台版本为 `0.1.0`。保存提取目录供重复构建使用。
+Intel Mac 的例子如下。在 `workbench` 目录运行。`14e71f2` 是第 6 篇完成时的提交，对应工作台 `0.1.0`。`092c804` 是第 7 篇交付时的提交，对应工作台 `0.2.0`。用这两份快照来复跑历史迁移，提取目录可供重复构建使用。
 
 ```bash
 baseline=$(mktemp -d)
+candidate=$(mktemp -d)
 git -C .. archive 14e71f2 workbench | tar -xf - -C "$baseline"
+git -C .. archive 092c804 workbench | tar -xf - -C "$candidate"
 npm run build:release -- darwin x64 "$baseline/workbench"
-npm run build:release -- darwin x64
+npm run build:release -- darwin x64 "$candidate/workbench"
 ```
 
 Apple Silicon 可以把本节两个 `x64` 目标换成 `arm64`，对应的清单路径也要使用 `darwin-arm64`。

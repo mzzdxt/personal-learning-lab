@@ -19,6 +19,7 @@
 | [11 · 输入迟迟没响应，怎样判断哪里在等？](articles/11-input-timeout.md) | [对照线程状态、帧间断与输入超时](labs/11-input-timeout/README.md) |
 | [12 · ART 怎样执行 APK 中的代码？](articles/12-art-compilation.md) | [对照 ART 编译状态](labs/12-art-compilation/README.md) |
 | [13 · 一次 Camera2 请求怎样经过相机 HAL？](articles/13-camera-hal.md) | [对齐 Camera2、CameraService 与 provider](labs/13-camera-hal/README.md) |
+| [14 · 怎样验证一处 Framework 修改？](articles/14-cuttlefish-framework-change.md) | [在 Cuttlefish 对照原版和修改版](labs/14-cuttlefish-framework-change/README.md) |
 
 [综合演练 · 追查一次首帧延迟](labs/capstone-launch-first-frame/README.md)
 

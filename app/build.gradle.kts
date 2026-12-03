@@ -4,6 +4,10 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
+val feedReleaseExperiment = providers.gradleProperty("feedReleaseExperiment").orElse("off").get()
+require(feedReleaseExperiment in setOf("off", "baseline", "regressed", "fixed")) {
+    "feedReleaseExperiment must be off, baseline, regressed, or fixed"
+}
 val profileExperiment = providers.gradleProperty("profileExperiment").orNull
 require(profileExperiment == null || profileExperiment in setOf("plain", "baseline", "r8", "startup")) {
     "profileExperiment must be plain, baseline, r8, or startup"
@@ -19,11 +23,13 @@ android {
         targetSdk = 34
         versionCode = 1
         versionName = "1.0"
+        buildConfigField("String", "FEED_RELEASE_EXPERIMENT", "\"off\"")
     }
 
     buildTypes {
         create("benchmark") {
             initWith(getByName("release"))
+            buildConfigField("String", "FEED_RELEASE_EXPERIMENT", "\"$feedReleaseExperiment\"")
             signingConfig = signingConfigs.getByName("debug")
             if (profileExperiment == "r8" || profileExperiment == "startup") {
                 isMinifyEnabled = true
@@ -42,6 +48,7 @@ android {
     }
 
     buildFeatures {
+        buildConfig = true
         compose = true
         aidl = true
     }
@@ -63,6 +70,8 @@ if (profileExperiment != null) {
 }
 
 dependencies {
+    // The Compose compiler configures all variants. Only debug code uses Compose at runtime.
+    compileOnly("androidx.compose.runtime:runtime:1.11.2")
     debugImplementation("androidx.activity:activity:1.13.0")
     debugImplementation("androidx.compose.foundation:foundation:1.11.2")
     debugImplementation("androidx.recyclerview:recyclerview:1.3.0")

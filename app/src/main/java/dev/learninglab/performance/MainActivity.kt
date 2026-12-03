@@ -21,9 +21,13 @@ class MainActivity : Activity() {
         super.onCreate(savedInstanceState)
         Trace.beginSection("Feed.create")
         try {
+            val entries = when (BuildConfig.FEED_RELEASE_EXPERIMENT) {
+                "off" -> null
+                else -> readReleaseSnapshot(BuildConfig.FEED_RELEASE_EXPERIMENT)
+            }
             val list = ListView(this).apply {
                 id = R.id.feed_list
-                adapter = FeedAdapter(this@MainActivity)
+                adapter = FeedAdapter(this@MainActivity, entries)
             }
             setContentView(list)
             list.viewTreeObserver.addOnPreDrawListener(object : ViewTreeObserver.OnPreDrawListener {
@@ -39,14 +43,17 @@ class MainActivity : Activity() {
     }
 }
 
-private class FeedAdapter(private val context: Context) : BaseAdapter() {
-    override fun getCount(): Int = 240
+private class FeedAdapter(
+    private val context: Context,
+    private val entries: List<ReleaseFeedEntry>?,
+) : BaseAdapter() {
+    override fun getCount(): Int = entries?.size ?: 240
     override fun getItem(position: Int): Int = position
     override fun getItemId(position: Int): Long = position.toLong()
 
     override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
         val row = convertView as? FeedRow ?: FeedRow(context)
-        row.bind(position)
+        row.bind(position, entries?.get(position))
         return row
     }
 }
@@ -74,10 +81,10 @@ private class FeedRow(context: Context) : LinearLayout(context) {
         })
     }
 
-    fun bind(position: Int) {
+    fun bind(position: Int, entry: ReleaseFeedEntry?) {
         val number = position + 1
-        title.text = "第 $number 条笔记"
-        subtitle.text = "信息流性能实验 · 固定数据集"
+        title.text = entry?.title ?: "第 $number 条笔记"
+        subtitle.text = entry?.subtitle ?: "信息流性能实验 · 固定数据集"
         thumbnail.text = number.toString()
         thumbnail.backgroundTintList = ColorStateList.valueOf(
             Color.rgb(38, 82 + position % 3 * 20, 112 + position % 5 * 12),

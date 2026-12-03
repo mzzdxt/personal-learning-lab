@@ -1,0 +1,8 @@
+<resources>
+    <style name="LabTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">#F0F4F8</item>
+        <item name="android:windowBackground">#F0F4F8</item>
+        <item name="android:colorAccent">#235875</item>
+    </style>
+</resources>

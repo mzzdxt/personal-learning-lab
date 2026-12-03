@@ -1,0 +1,5 @@
+token=InputLab-1796320495-47148-binder event=work_start pid=5453 uptime_ms=315810
+token=InputLab-1796320495-47148-binder event=server_enter pid=5479 tid=5493 elapsed_ns=315812048733
+token=InputLab-1796320495-47148-binder event=server_exit pid=5479 tid=5493 elapsed_ns=325315686314
+token=InputLab-1796320495-47148-binder event=work_end pid=5453 uptime_ms=325317
+token=InputLab-1796320495-47148-binder event=touch_down event_ms=316309 pid=5453 uptime_ms=325319

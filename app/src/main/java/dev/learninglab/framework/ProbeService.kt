@@ -18,6 +18,10 @@ abstract class ProbeService : Service() {
             work(token)
             callback.finished(token)
         }
+
+        override fun waitForInputProbe(token: String) {
+            work(token, durationMs = 9_500)
+        }
     }
 
     override fun onBind(intent: Intent): IBinder {
@@ -25,9 +29,9 @@ abstract class ProbeService : Service() {
         return probe
     }
 
-    private fun work(token: String) {
+    private fun work(token: String, durationMs: Long = 400) {
         probeEvent(token, "server_enter")
-        SystemClock.sleep(400)
+        SystemClock.sleep(durationMs)
         probeEvent(token, "server_exit")
     }
 }

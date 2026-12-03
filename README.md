@@ -16,5 +16,6 @@
 | [08 · 安装 APK 后，一次组件访问怎样获准？](articles/08-component-access.md) | [对照包可见性、导出属性和签名权限](labs/08-component-access/README.md) |
 | [09 · 窗口怎样建立，触摸怎样找到目标？](articles/09-window-input.md) | [用 Dialog 对照窗口焦点和触摸分发](labs/09-window-input/README.md) |
 | [10 · onDraw 之后，这一帧怎样送到屏幕？](articles/10-render-to-display.md) | [关联应用绘制与系统合成帧](labs/10-render-to-display/README.md) |
+| [11 · 输入迟迟没响应，怎样判断哪里在等？](articles/11-input-timeout.md) | [对照线程状态、帧间断与输入超时](labs/11-input-timeout/README.md) |
 
 使用 JDK 17、Android SDK 36 和 Gradle Wrapper 构建实验应用。第 1 篇需要 API 31 或更高的设备或模拟器、ADB 和 Perfetto。每篇实验说明自己的环境和验收条件。

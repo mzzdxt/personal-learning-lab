@@ -1,0 +1,3 @@
+token=InputLab-1796320447-47148-execute event=work_start pid=5291 uptime_ms=265579
+token=InputLab-1796320447-47148-execute event=work_end pid=5291 uptime_ms=265980
+token=InputLab-1796320447-47148-execute event=touch_down event_ms=267207 pid=5291 uptime_ms=267272

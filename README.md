@@ -7,5 +7,6 @@
 | 笔记 | 配套实验 |
 | --- | --- |
 | [01 · “变慢了”怎么量？](articles/01-measure-a-baseline.md) | [建立启动与滚动的 Macrobenchmark 基线](labs/01-measure-a-baseline/README.md) |
+| [02 · 这段时间花在哪了？](articles/02-read-a-system-trace.md) | [用线程状态分辨 UI 延迟](labs/02-read-a-system-trace/README.md) |
 
 使用 JDK 17、Android SDK 36 和 Gradle Wrapper，应用与测量代码分别位于 `app/` 和 `macrobenchmark/`。模拟器用来跑通测量流程，发布性能基线以真机样本为准。

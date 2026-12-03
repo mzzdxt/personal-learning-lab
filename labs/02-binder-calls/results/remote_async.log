@@ -1,0 +1,8 @@
+token=binder-1796310890-42339-remote_async event=bind_request pid=15593 tid=15593 elapsed_ns=1422617088649
+token=binder-1796310890-42339-remote_async event=service_bound pid=15615 tid=15615 elapsed_ns=1423349224003
+token=binder-1796310890-42339-remote_async event=client_connected pid=15593 tid=15593 elapsed_ns=1423405450254
+token=binder-1796310890-42339-remote_async event=client_call pid=15593 tid=15638 elapsed_ns=1423408415166
+token=binder-1796310890-42339-remote_async event=client_return pid=15593 tid=15638 elapsed_ns=1423409511302
+token=binder-1796310890-42339-remote_async event=server_enter pid=15615 tid=15632 elapsed_ns=1423410150372
+token=binder-1796310890-42339-remote_async event=server_exit pid=15615 tid=15632 elapsed_ns=1423817452152
+token=binder-1796310890-42339-remote_async event=client_callback pid=15593 tid=15617 elapsed_ns=1423838295586

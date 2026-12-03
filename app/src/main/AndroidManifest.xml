@@ -11,5 +11,11 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity android:name=".BinderProbeActivity" android:exported="false" />
+        <service android:name=".LocalProbeService" android:exported="false" />
+        <service
+            android:name=".RemoteProbeService"
+            android:exported="false"
+            android:process=":binder" />
     </application>
 </manifest>

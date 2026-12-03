@@ -1,0 +1,5 @@
+scenario	client_pid	client_tid	server_pid	server_tid	return_ms	work_done_ms	callback_ms
+local_sync	15444	15513	15444	15513	408.48	407.45	--
+remote_sync	15531	15577	15554	15571	441.51	405.18	--
+remote_async	15593	15638	15615	15632	1.10	409.04	429.88
+local_async	15656	15681	15656	15681	410.93	409.20	409.70

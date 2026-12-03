@@ -8,5 +8,6 @@
 | --- | --- |
 | [01 · 从点击图标到首帧，中间发生了什么？](articles/01-launch-to-first-frame.md) | [对照冷启动、进程存活的启动与受控延迟](labs/01-launch-to-first-frame/README.md) |
 | [02 · 一次 bindService 和一次远程方法调用，分别经过谁？](articles/02-binder-calls.md) | [对照本地与远程 AIDL 调用](labs/02-binder-calls/README.md) |
+| [03 · 主线程有消息却处理不了，它在等什么？](articles/03-main-queue.md) | [同一条 Handler 消息的三种排队情况](labs/03-main-queue/README.md) |
 
 使用 JDK 17、Android SDK 36 和 Gradle Wrapper 构建实验应用。第 1 篇需要 API 31 或更高的设备或模拟器、ADB 和 Perfetto。每篇实验说明自己的环境和验收条件。

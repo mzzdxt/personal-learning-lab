@@ -1,0 +1,3 @@
+token=LooperLab-1796311591-43052-idle case=idle event=queued due_ms=358852
+token=LooperLab-1796311591-43052-idle case=idle event=idle time_ms=358722
+token=LooperLab-1796311591-43052-idle case=idle event=dispatch late_ms=2

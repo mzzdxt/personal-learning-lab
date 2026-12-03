@@ -1,0 +1,6 @@
+token=LooperLab-1796311591-43052-binder event=service_bound pid=7462 tid=7462 elapsed_ns=410405033167
+token=LooperLab-1796311591-43052-binder case=binder event=queued due_ms=410866
+token=LooperLab-1796311591-43052-binder event=server_enter pid=7462 tid=7478 elapsed_ns=410799669265
+token=LooperLab-1796311591-43052-binder event=server_exit pid=7462 tid=7478 elapsed_ns=411201146660
+token=LooperLab-1796311591-43052-binder case=binder event=dispatch late_ms=335
+token=LooperLab-1796311591-43052-binder case=binder event=idle time_ms=411218

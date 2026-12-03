@@ -34,6 +34,8 @@ TRACE_PROCESSOR=/path/to/trace_processor ./labs/capstone-release-regression/run.
 
 发现一版独有的滚动退化后，保留 APK 哈希，交换旧版与修复版的测试顺序。取两组相同编号的滚动 trace，用 `scroll.sql` 只分析 `measureBlock` 中的 RenderThread `DrawFrames`。对每个切片分别合计系统记录的 Running 与 runnable（R、R+）重叠时间，再比较各自的 P95。这些线程状态有助于划定排查范围，归因还需要帧内子切片、CPU 采样或真机对照。
 
+若只能在模拟器上复现，再用 `scroll_stages.sql` 对比 `DrawFrames`、命令提交、交换缓冲和取缓冲切片。用支持宿主 GPU 的专用 AVD 时，可以在软件渲染和 `-gpu host` 两种启动方式下保持 APK 和滚动脚本相同，分别保留每组迭代的 P95。用 `adb shell dumpsys SurfaceFlinger` 中的 `GLES:` 行确认实际后端。切片存在嵌套关系，应分别看分布。更换后端会重启模拟器，跨后端对照用于判断结果对测试环境的敏感性。 [模拟器图形加速](https://developer.android.com/studio/run/emulator-acceleration)
+
 在发布环境，按目标设备层持续观测 TTID、内容就绪、滚动、错误率和内容一致性。门槛反复超限、旧版对照漂移或数据缺失时暂停扩大灰度，确认负向影响后回滚。
 
 [本次实测与发布判定](results.md) · [回归门槛实验](../12-regression-gate/README.md)

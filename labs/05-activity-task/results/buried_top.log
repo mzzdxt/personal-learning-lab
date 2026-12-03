@@ -1,0 +1,4 @@
+token=TaskLab-1796317598-43688-buried_top event=create component=TaskProbeActivity instance=0e54c185 task=32 stage=initial
+token=TaskLab-1796317598-43688-buried_top event=create component=TaskOverlayActivity instance=7b8085cc task=32 stage=overlay
+token=TaskLab-1796317598-43688-buried_top event=create component=TaskProbeActivity instance=272bace1 task=32 stage=final
+token=TaskLab-1796317598-43688-buried_top event=settled component=TaskProbeActivity instance=272bace1 task=32 stage=final

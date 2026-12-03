@@ -1,0 +1,3 @@
+token=TaskLab-1796317588-43688-standard event=create component=TaskProbeActivity instance=e55b07a0 task=30 stage=initial
+token=TaskLab-1796317588-43688-standard event=create component=TaskProbeActivity instance=2381bc3c task=30 stage=final
+token=TaskLab-1796317588-43688-standard event=settled component=TaskProbeActivity instance=2381bc3c task=30 stage=final

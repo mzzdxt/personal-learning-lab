@@ -1,0 +1,6 @@
+case	task	callback	reused	stack_top_to_bottom
+standard	30	create	False	TaskProbeActivity > TaskProbeActivity
+top	31	new_intent	True	TaskProbeActivity
+buried_top	32	create	False	TaskProbeActivity > TaskOverlayActivity > TaskProbeActivity
+clear	33	create	False	TaskProbeActivity
+clear_top	34	new_intent	True	TaskProbeActivity

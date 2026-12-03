@@ -1,0 +1,3 @@
+    * Hist  #2: ActivityRecord{240312532 u0 dev.learninglab.framework/.TaskProbeActivity t32}
+    * Hist  #1: ActivityRecord{163598686 u0 dev.learninglab.framework/.TaskOverlayActivity t32}
+    * Hist  #0: ActivityRecord{185765432 u0 dev.learninglab.framework/.TaskProbeActivity t32}

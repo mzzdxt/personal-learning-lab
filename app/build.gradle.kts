@@ -15,6 +15,13 @@ android {
         versionName = "1.0"
     }
 
+    buildTypes {
+        create("artProbe") {
+            initWith(getByName("release"))
+            signingConfig = signingConfigs.getByName("debug")
+        }
+    }
+
     buildFeatures {
         aidl = true
     }

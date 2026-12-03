@@ -32,6 +32,8 @@ TRACE_PROCESSOR=/path/to/trace_processor ./labs/capstone-release-regression/run.
   '-Pandroid.testInstrumentationRunnerArguments.androidx.benchmark.suppressErrors=EMULATOR'
 ```
 
+发现一版独有的滚动退化后，保留 APK 哈希，交换旧版与修复版的测试顺序。取两组相同编号的滚动 trace，用 `scroll.sql` 只分析 `measureBlock` 中的 RenderThread `DrawFrames`。对每个切片分别合计系统记录的 Running 与 runnable（R、R+）重叠时间，再比较各自的 P95。这些线程状态有助于划定排查范围，归因还需要帧内子切片、CPU 采样或真机对照。
+
 在发布环境，按目标设备层持续观测 TTID、内容就绪、滚动、错误率和内容一致性。门槛反复超限、旧版对照漂移或数据缺失时暂停扩大灰度，确认负向影响后回滚。
 
 [本次实测与发布判定](results.md) · [回归门槛实验](../12-regression-gate/README.md)

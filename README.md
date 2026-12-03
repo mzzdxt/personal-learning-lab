@@ -20,5 +20,6 @@
 | [12 · 怎样让性能回归在发布前暴露？](articles/12-regression-gate.md) | [用同版本波动校准门槛并验证回归](labs/12-regression-gate/README.md) |
 | [13 · 怎样确认卡顿来自 GPU 工作？](articles/13-gpu-workload.md) | [对照 GPU 提交、围栏与交换序列](labs/13-gpu-workload/README.md) |
 | [14 · 怎样定位信息流 Native CPU 热点？](articles/14-native-cpu.md) | [对照 Native 采样、Build ID 与符号](labs/14-native-cpu/README.md) |
+[综合演练 · 排查一次信息流版本回归](labs/capstone-release-regression/README.md)
 
 使用 JDK 17、Android SDK 36 和 Gradle Wrapper，应用与测量代码分别位于 `app/` 和 `macrobenchmark/`。模拟器用来跑通测量流程，发布性能基线以真机样本为准。

@@ -1,0 +1,7 @@
+{
+  "name": "log-filter-probe",
+  "version": "0.0.8",
+  "private": true,
+  "main": "main.cjs",
+  "devDependencies": { "electron": "45.6.0" }
+}

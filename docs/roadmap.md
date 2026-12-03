@@ -66,6 +66,8 @@ Electron 是用 HTML、CSS 和 JavaScript 构建桌面应用的框架。Chromium
 
 **动手验收。** 分别给「现有 Web 应用要交付多个桌面平台」和「单平台应用深度依赖系统能力」写出选型记录。先列上线约束，再用同平台、同流程的发布构建验证有疑问的候选，按需要记录冷启动、空闲内存、包体和集成工作量。为现有应用提出一次可回退的迁移或模块拆分，并说明依据。
 
+[第 8 篇正文](../articles/08-choosing-a-desktop-stack.md) · [实验 08](../labs/08-framework-choice/README.md) · [实测记录](../labs/08-framework-choice/results.md)
+
 ## 系列验收
 
 1. **解释。** 能从一个陌生工程的启动入口画到窗口、桥接、主进程和后台任务，说明每段代码能访问什么、由谁清理。

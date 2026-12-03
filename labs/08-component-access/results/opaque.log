@@ -1,0 +1,5 @@
+token=AccessLab-1796318918-45604-opaque visible=false permission=false caller_uid=10218
+token=AccessLab-1796318918-45604-opaque component=LabPrivateActivity outcome=not_found
+token=AccessLab-1796318918-45604-opaque component=LabProtectedActivity outcome=not_found
+token=AccessLab-1796318918-45604-opaque component=LabPublicActivity outcome=accepted
+token=AccessLab-1796318918-45604-opaque reached=LabPublicActivity target_uid=10216

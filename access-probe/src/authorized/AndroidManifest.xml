@@ -1,0 +1,6 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="dev.learninglab.framework.permission.ACCESS_LAB_DETAIL" />
+    <queries>
+        <package android:name="dev.learninglab.framework" />
+    </queries>
+</manifest>

@@ -1,0 +1,5 @@
+token=AccessLab-1796318925-45604-visible visible=true permission=false caller_uid=10219
+token=AccessLab-1796318925-45604-visible component=LabPrivateActivity outcome=denied exception=SecurityException
+token=AccessLab-1796318925-45604-visible component=LabProtectedActivity outcome=denied exception=SecurityException
+token=AccessLab-1796318925-45604-visible component=LabPublicActivity outcome=accepted
+token=AccessLab-1796318925-45604-visible reached=LabPublicActivity target_uid=10216

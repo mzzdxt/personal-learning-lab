@@ -3,6 +3,10 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
 
+    <permission
+        android:name="dev.learninglab.framework.permission.ACCESS_LAB_DETAIL"
+        android:protectionLevel="signature" />
+
     <application>
         <activity
             android:name=".BinderProbeActivity"
@@ -18,5 +22,11 @@
             android:exported="false"
             android:foregroundServiceType="dataSync" />
         <receiver android:name=".ServiceStartReceiver" android:exported="true" />
+        <activity android:name=".LabPublicActivity" android:exported="true" />
+        <activity android:name=".LabPrivateActivity" android:exported="false" />
+        <activity
+            android:name=".LabProtectedActivity"
+            android:exported="true"
+            android:permission="dev.learninglab.framework.permission.ACCESS_LAB_DETAIL" />
     </application>
 </manifest>

@@ -1,0 +1,4 @@
+caller	visible	permission	private	protected	public
+opaque	false	false	not_found	not_found	accepted
+visible	true	false	denied	denied	accepted
+authorized	true	true	denied	accepted	accepted

@@ -16,3 +16,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "AndroidFrameworkLab"
 include(":app")
+include(":access-probe")

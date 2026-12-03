@@ -1,0 +1,5 @@
+  Permission [dev.learninglab.framework.permission.ACCESS_LAB_DETAIL] (326d467):
+    perm=PermissionInfo{bbef8b2 dev.learninglab.framework.permission.ACCESS_LAB_DETAIL}
+  Package [dev.learninglab.framework] (ca95544):
+    versionCode=1 minSdk=31 targetSdk=34
+      dev.learninglab.framework.permission.ACCESS_LAB_DETAIL: prot=signature

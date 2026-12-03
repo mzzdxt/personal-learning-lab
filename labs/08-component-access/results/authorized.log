@@ -1,0 +1,6 @@
+token=AccessLab-1796318932-45604-authorized visible=true permission=true caller_uid=10220
+token=AccessLab-1796318932-45604-authorized component=LabPrivateActivity outcome=denied exception=SecurityException
+token=AccessLab-1796318932-45604-authorized component=LabProtectedActivity outcome=accepted
+token=AccessLab-1796318932-45604-authorized component=LabPublicActivity outcome=accepted
+token=AccessLab-1796318932-45604-authorized reached=LabPublicActivity target_uid=10216
+token=AccessLab-1796318932-45604-authorized reached=LabProtectedActivity target_uid=10216

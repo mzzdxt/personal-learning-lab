@@ -11,5 +11,6 @@
 | [03 · 首页为什么迟迟不可用？](articles/03-first-frame-and-content-ready.md) | [分开测首帧、内容就绪与首次操作](labs/03-first-frame-and-content-ready/README.md) |
 | [04 · Baseline Profile、Startup Profile 和 R8 各改变了什么？](articles/04-profiles-and-r8.md) | [把编译、DEX 布局与构建优化拆开](labs/04-profiles-and-r8/README.md) |
 | [05 · 同样是滚动卡顿，瓶颈在哪一环？](articles/05-frame-timeline.md) | [对照 Compose 与 RecyclerView 的帧时间线](labs/05-frame-timeline/README.md) |
+| [06 · 页面越用越占内存，原因是什么？](articles/06-memory-evidence.md) | [对照保留对象、分配量与 Bitmap 缓存](labs/06-memory-evidence/README.md) |
 
 使用 JDK 17、Android SDK 36 和 Gradle Wrapper，应用与测量代码分别位于 `app/` 和 `macrobenchmark/`。模拟器用来跑通测量流程，发布性能基线以真机样本为准。

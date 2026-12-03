@@ -3,5 +3,6 @@
         <activity android:name=".TraceProbeActivity" android:exported="true" />
         <activity android:name=".StartupWorkActivity" android:exported="true" />
         <activity android:name=".ScrollProbeActivity" android:exported="true" />
+        <activity android:name=".MemoryProbeActivity" android:exported="true" />
     </application>
 </manifest>

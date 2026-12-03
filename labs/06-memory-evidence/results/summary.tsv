@@ -1,0 +1,7 @@
+experiment	mode	metric1	metric2	metric3
+retention	retain	witness_alive=True	instances=1	static_reference=True
+retention	release	witness_alive=False	instances=0	static_reference=False
+allocation	allocate	allocated_bytes=105676800	gc_count=0	checksum=1468
+allocation	reuse	allocated_bytes=528384	gc_count=0	checksum=1468
+bitmap	unbounded	entries=12	owned_bytes=12582912	evictions=0
+bitmap	bounded	entries=4	owned_bytes=4194304	evictions=8

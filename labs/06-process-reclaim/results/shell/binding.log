@@ -1,0 +1,11 @@
+token=ProcessLab-1796317894-44010 event=create pid=9516 task=43 restored=false draft=position-42
+token=ProcessLab-1796317894-44010 event=past_exit pid=9516 task=43 past_pid=8749 reason=16 status=0 description=stop dev.learninglab.framework due to installPackageLI
+token=ProcessLab-1796317894-44010 event=past_exit pid=9516 task=43 past_pid=8708 reason=10 status=0 description=[FORCE STOP] stop dev.learninglab.framework due to from pid 8739
+token=ProcessLab-1796317894-44010 event=past_exit pid=9516 task=43 past_pid=8667 reason=10 status=0 description=[FORCE STOP] stop dev.learninglab.framework due to from pid 8699
+token=ProcessLab-1796317894-44010 event=past_exit pid=9516 task=43 past_pid=8628 reason=10 status=0 description=[FORCE STOP] stop dev.learninglab.framework due to from pid 8658
+token=ProcessLab-1796317894-44010 event=past_exit pid=9516 task=43 past_pid=8567 reason=10 status=0 description=[FORCE STOP] stop dev.learninglab.framework due to from pid 8619
+token=ProcessLab-1796317894-44010 event=past_exit pid=9516 task=43 past_pid=8485 reason=16 status=0 description=stop dev.learninglab.framework due to installPackageLI
+token=ProcessLab-1796317894-44010 event=past_exit pid=9516 task=43 past_pid=8444 reason=10 status=0 description=[FORCE STOP] stop dev.learninglab.framework due to from pid 8476
+token=ProcessLab-1796317894-44010 event=past_exit pid=9516 task=43 past_pid=8401 reason=10 status=0 description=[FORCE STOP] stop dev.learninglab.framework due to from pid 8435
+token=ProcessLab-1796317894-44010 event=low_memory_reporting pid=9516 task=43 supported=true
+token=ProcessLab-1796317894-44010 event=bound pid=9516 task=43 component=dev.learninglab.framework.RemoteProbeService

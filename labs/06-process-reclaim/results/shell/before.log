@@ -1,0 +1,12 @@
+token=ProcessLab-1796317894-44010-recovery event=create pid=9573 task=44 restored=false draft=position-42
+token=ProcessLab-1796317894-44010-recovery event=past_exit pid=9573 task=44 past_pid=9533 reason=10 status=0 description=[FORCE STOP] stop dev.learninglab.framework due to from pid 9564
+token=ProcessLab-1796317894-44010-recovery event=past_exit pid=9573 task=44 past_pid=9516 reason=10 status=0 description=[FORCE STOP] stop dev.learninglab.framework due to from pid 9564
+token=ProcessLab-1796317894-44010-recovery event=past_exit pid=9573 task=44 past_pid=8749 reason=16 status=0 description=stop dev.learninglab.framework due to installPackageLI
+token=ProcessLab-1796317894-44010-recovery event=past_exit pid=9573 task=44 past_pid=8708 reason=10 status=0 description=[FORCE STOP] stop dev.learninglab.framework due to from pid 8739
+token=ProcessLab-1796317894-44010-recovery event=past_exit pid=9573 task=44 past_pid=8667 reason=10 status=0 description=[FORCE STOP] stop dev.learninglab.framework due to from pid 8699
+token=ProcessLab-1796317894-44010-recovery event=past_exit pid=9573 task=44 past_pid=8628 reason=10 status=0 description=[FORCE STOP] stop dev.learninglab.framework due to from pid 8658
+token=ProcessLab-1796317894-44010-recovery event=past_exit pid=9573 task=44 past_pid=8567 reason=10 status=0 description=[FORCE STOP] stop dev.learninglab.framework due to from pid 8619
+token=ProcessLab-1796317894-44010-recovery event=past_exit pid=9573 task=44 past_pid=8485 reason=16 status=0 description=stop dev.learninglab.framework due to installPackageLI
+token=ProcessLab-1796317894-44010-recovery event=low_memory_reporting pid=9573 task=44 supported=true
+token=ProcessLab-1796317894-44010-recovery event=stop pid=9573 task=44
+token=ProcessLab-1796317894-44010-recovery event=save pid=9573 task=44 draft=position-42

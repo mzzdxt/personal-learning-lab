@@ -1,0 +1,1 @@
+I/lowmemorykiller(  232): Kill 'dev.learninglab.framework' (10039), uid 10216, oom_score_adj 700 to free 10592kB rss, 66292kB swap; reason: low watermark is breached and swap is low (129824kB < 151408kB)

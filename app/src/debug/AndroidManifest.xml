@@ -8,5 +8,6 @@
         <activity android:name=".LooperProbeActivity" android:exported="true" />
         <activity android:name=".TaskProbeActivity" android:exported="true" />
         <activity android:name=".TaskOverlayActivity" android:exported="false" />
+        <activity android:name=".ProcessLabActivity" android:exported="true" />
     </application>
 </manifest>

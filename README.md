@@ -11,5 +11,6 @@
 | [03 · 主线程有消息却处理不了，它在等什么？](articles/03-main-queue.md) | [同一条 Handler 消息的三种排队情况](labs/03-main-queue/README.md) |
 | [04 · Zygote、system_server 和应用进程是怎样起来的？](articles/04-zygote-and-system-server.md) | [从设备进程树定位系统与应用入口](labs/04-zygote-and-system-server/README.md) |
 | [05 · 同一个 Activity 为什么有时新建、有时复用？](articles/05-activity-task.md) | [用 Intent flags 对照 Activity 实例和任务栈](labs/05-activity-task/README.md) |
+| [06 · Activity 停了，进程为什么还在？](articles/06-process-reclaim.md) | [对照后台退出、内存回收与状态恢复](labs/06-process-reclaim/README.md) |
 
 使用 JDK 17、Android SDK 36 和 Gradle Wrapper 构建实验应用。第 1 篇需要 API 31 或更高的设备或模拟器、ADB 和 Perfetto。每篇实验说明自己的环境和验收条件。

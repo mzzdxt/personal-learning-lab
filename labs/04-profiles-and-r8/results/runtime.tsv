@@ -1,0 +1,7 @@
+sample	compiler_filter	initial_display_ms
+1	verify	1111
+2	speed-profile	1023
+3	speed-profile	1058
+4	verify	1070
+5	verify	1065
+6	speed-profile	1108

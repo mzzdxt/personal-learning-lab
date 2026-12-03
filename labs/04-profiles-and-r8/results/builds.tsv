@@ -1,0 +1,5 @@
+build	apk_bytes	dex_bytes	dex_count	baseline_bytes	dex_marked_startup
+plain	2406090	2383928	1	106	0
+baseline	2406114	2383928	1	126	0
+r8	62546	40392	1	93	0
+startup	64532	42252	2	110	1

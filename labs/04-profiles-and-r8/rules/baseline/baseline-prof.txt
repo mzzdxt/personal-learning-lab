@@ -1,0 +1,6 @@
+Ldev/learninglab/performance/MainActivity;
+Ldev/learninglab/performance/FeedAdapter;
+Ldev/learninglab/performance/FeedRow;
+HSPLdev/learninglab/performance/MainActivity;->onCreate(Landroid/os/Bundle;)V
+HLdev/learninglab/performance/FeedAdapter;->getView(ILandroid/view/View;Landroid/view/ViewGroup;)Landroid/view/View;
+HLdev/learninglab/performance/FeedRow;->bind(I)V

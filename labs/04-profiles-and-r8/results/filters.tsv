@@ -1,0 +1,7 @@
+sample	art_status	art_reason
+1	verify	cmdline
+2	speed-profile	cmdline
+3	speed-profile	cmdline
+4	verify	cmdline
+5	verify	cmdline
+6	speed-profile	cmdline

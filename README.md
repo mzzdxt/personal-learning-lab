@@ -19,4 +19,6 @@
 | [11 · 输入迟迟没响应，怎样判断哪里在等？](articles/11-input-timeout.md) | [对照线程状态、帧间断与输入超时](labs/11-input-timeout/README.md) |
 | [12 · ART 怎样执行 APK 中的代码？](articles/12-art-compilation.md) | [对照 ART 编译状态](labs/12-art-compilation/README.md) |
 
+[综合演练 · 追查一次首帧延迟](labs/capstone-launch-first-frame/README.md)
+
 使用 JDK 17、Android SDK 36 和 Gradle Wrapper 构建实验应用。第 1 篇需要 API 31 或更高的设备或模拟器、ADB 和 Perfetto。每篇实验说明自己的环境和验收条件。

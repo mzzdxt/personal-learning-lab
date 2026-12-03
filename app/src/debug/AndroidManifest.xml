@@ -31,5 +31,7 @@
         <activity android:name=".WindowFocusActivity" android:exported="true" />
         <activity android:name=".RenderLabActivity" android:exported="true" />
         <activity android:name=".InputDelayActivity" android:exported="true" />
+        <activity android:name=".CatalogStartupActivity" android:exported="true" />
+        <service android:name=".CatalogSnapshotService" android:process=":catalog" android:exported="false" />
     </application>
 </manifest>

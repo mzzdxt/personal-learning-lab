@@ -28,5 +28,6 @@
             android:name=".LabProtectedActivity"
             android:exported="true"
             android:permission="dev.learninglab.framework.permission.ACCESS_LAB_DETAIL" />
+        <activity android:name=".WindowFocusActivity" android:exported="true" />
     </application>
 </manifest>

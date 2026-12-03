@@ -1,0 +1,2 @@
+  FocusedWindows:
+    displayId=0, name='4ca1bdf dev.learninglab.framework/dev.learninglab.framework.WindowFocusActivity'

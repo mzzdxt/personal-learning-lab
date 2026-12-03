@@ -1,0 +1,2 @@
+  mCurrentFocus=Window{e36d804 u0 dev.learninglab.framework/dev.learninglab.framework.WindowFocusActivity}
+  mFocusedApp=ActivityRecord{208118094 u0 dev.learninglab.framework/.WindowFocusActivity t76}

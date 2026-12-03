@@ -14,5 +14,6 @@
 | [06 · Activity 停了，进程为什么还在？](articles/06-process-reclaim.md) | [对照后台退出、内存回收与状态恢复](labs/06-process-reclaim/README.md) |
 | [07 · 前台能启动的服务为什么在后台被拒绝？](articles/07-service-start-policy.md) | [对照普通 Service 和前台服务的启动资格](labs/07-service-start-policy/README.md) |
 | [08 · 安装 APK 后，一次组件访问怎样获准？](articles/08-component-access.md) | [对照包可见性、导出属性和签名权限](labs/08-component-access/README.md) |
+| [09 · 窗口怎样建立，触摸怎样找到目标？](articles/09-window-input.md) | [用 Dialog 对照窗口焦点和触摸分发](labs/09-window-input/README.md) |
 
 使用 JDK 17、Android SDK 36 和 Gradle Wrapper 构建实验应用。第 1 篇需要 API 31 或更高的设备或模拟器、ADB 和 Perfetto。每篇实验说明自己的环境和验收条件。

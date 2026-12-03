@@ -1,0 +1,6 @@
+12-03 23:24:30.276   690  2478 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x4 cmp=dev.learninglab.performance/.StartupWorkActivity (has extras)} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-03 23:24:34.278  4408  4408 I FeedStartupLab: token=FeedStartup-1796311435-42803-eager-2 event=ready
+12-03 23:24:35.123  4408  4408 I FeedStartupLab: token=FeedStartup-1796311435-42803-eager-2 event=click ready=true
+12-03 23:24:35.337  4408  4408 I FeedStartupLab: token=FeedStartup-1796311435-42803-eager-2 event=action_completed latency_ms=214
+12-03 23:24:37.437   690   715 I ActivityTaskManager: Displayed dev.learninglab.performance/.StartupWorkActivity for user 0: +4s450ms
+12-03 23:24:37.437   690   715 I ActivityTaskManager: Fully drawn dev.learninglab.performance/.StartupWorkActivity: +4s450ms

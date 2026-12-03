@@ -1,0 +1,7 @@
+12-03 23:24:20.594   690   719 W ActivityTaskManager: Unable to send transaction to client proc dev.learninglab.performance: no app thread
+12-03 23:24:21.218   690  2851 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x4 cmp=dev.learninglab.performance/.StartupWorkActivity (has extras)} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-03 23:24:24.092  4290  4290 I FeedStartupLab: token=FeedStartup-1796311435-42803-deferred-2 event=click ready=false
+12-03 23:24:24.612   690   715 I ActivityTaskManager: Displayed dev.learninglab.performance/.StartupWorkActivity for user 0: +2s846ms
+12-03 23:24:24.722  4290  4290 I FeedStartupLab: token=FeedStartup-1796311435-42803-deferred-2 event=ready
+12-03 23:24:25.020  4290  4290 I FeedStartupLab: token=FeedStartup-1796311435-42803-deferred-2 event=action_completed latency_ms=927
+12-03 23:24:25.093   690   715 I ActivityTaskManager: Fully drawn dev.learninglab.performance/.StartupWorkActivity: +3s614ms

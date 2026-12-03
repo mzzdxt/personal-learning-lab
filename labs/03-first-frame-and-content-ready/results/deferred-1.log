@@ -1,0 +1,7 @@
+12-03 23:24:10.280   690  2167 I ActivityTaskManager: Add Task{23cd6 #11 type=standard A=10217:dev.learninglab.performance} to hidden list because adding Task{f397178 #12 type=standard A=10217:dev.learninglab.performance}
+12-03 23:24:10.289   690  2167 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x4 cmp=dev.learninglab.performance/.StartupWorkActivity (has extras)} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-03 23:24:14.393  4137  4137 I FeedStartupLab: token=FeedStartup-1796311435-42803-deferred-1 event=click ready=false
+12-03 23:24:15.160  4137  4137 I FeedStartupLab: token=FeedStartup-1796311435-42803-deferred-1 event=ready
+12-03 23:24:15.228  4137  4137 I FeedStartupLab: token=FeedStartup-1796311435-42803-deferred-1 event=action_completed latency_ms=835
+12-03 23:24:16.191   690   715 I ActivityTaskManager: Displayed dev.learninglab.performance/.StartupWorkActivity for user 0: +4s825ms
+12-03 23:24:16.191   690   715 I ActivityTaskManager: Fully drawn dev.learninglab.performance/.StartupWorkActivity: +6s131ms

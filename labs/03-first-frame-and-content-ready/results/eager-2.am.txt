@@ -1,0 +1,7 @@
+Starting: Intent { cmp=dev.learninglab.performance/.StartupWorkActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: dev.learninglab.performance/.StartupWorkActivity
+TotalTime: 4450
+WaitTime: 4589
+Complete

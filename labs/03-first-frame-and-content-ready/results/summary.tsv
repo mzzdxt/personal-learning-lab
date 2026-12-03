@@ -1,0 +1,7 @@
+sample	initial_display_ms	full_display_ms	ready_on_click	content_action_ms
+eager-1	4429	4429	true	25
+eager-2	4450	4450	true	214
+eager-3	2759	2789	true	32
+deferred-1	4825	6131	false	835
+deferred-2	2846	3614	false	927
+deferred-3	3586	4418	false	818

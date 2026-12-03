@@ -12,6 +12,6 @@ Android 16 AOSP 的 `ActivityThread.handleResumeActivity()` 在应用进程主�
 
 预期两组都能冷启动，只有修改组在应用主线程出现标记，时序位于 `Activity.onResume` 日志之后。若镜像不同但运行 fingerprint 或标记对不上，回头核查实例镜像和启动配置。若日志出现但 App PID 与线程不符，核查采集过滤器和执行点。此处以位置和归属为验收，将耗时留作诊断样本。
 
-当前已核对 Android 16 源码位置并测试脚本逻辑。本地主机预检是 macOS，实际 AOSP 构建、两镜像启动和设备日志对照等待 Linux/KVM。
+已在 Android 16 固定 tag 的完整 `ActivityThread.java` 上应用修改，并核对变更范围。本地主机预检是 macOS，实际 AOSP 构建、两镜像启动和设备日志对照等待 Linux/KVM。
 
 [实验步骤](../labs/14-cuttlefish-framework-change/README.md) · [当前验证记录](../labs/14-cuttlefish-framework-change/results.md)

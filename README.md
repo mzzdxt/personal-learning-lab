@@ -13,5 +13,6 @@
 | [05 · 同样是滚动卡顿，瓶颈在哪一环？](articles/05-frame-timeline.md) | [对照 Compose 与 RecyclerView 的帧时间线](labs/05-frame-timeline/README.md) |
 | [06 · 页面越用越占内存，原因是什么？](articles/06-memory-evidence.md) | [对照保留对象、分配量与 Bitmap 缓存](labs/06-memory-evidence/README.md) |
 | [07 · 点击无响应，怎样从一条 ANR 找到等待源？](articles/07-input-anr.md) | [复现锁与同步 Binder 引发的输入超时](labs/07-input-anr/README.md) |
+| [08 · 详情加载慢，是网络、数据库还是解析？](articles/08-detail-load.md) | [拆分详情加载的关键路径](labs/08-detail-load/README.md) |
 
 使用 JDK 17、Android SDK 36 和 Gradle Wrapper，应用与测量代码分别位于 `app/` 和 `macrobenchmark/`。模拟器用来跑通测量流程，发布性能基线以真机样本为准。

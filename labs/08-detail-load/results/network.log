@@ -1,0 +1,5 @@
+token=DetailLab-1796320406-47062-network sample=0 mode=network plan=SCAN_details bytes=414926 db_ns=5602678 net_ns=202995182 parse_ns=380705264 total_ns=589346349
+token=DetailLab-1796320406-47062-network sample=1 mode=network plan=SCAN_details bytes=414926 db_ns=6158261 net_ns=188209846 parse_ns=53328203 total_ns=247741470
+token=DetailLab-1796320406-47062-network sample=2 mode=network plan=SCAN_details bytes=414926 db_ns=4657940 net_ns=194912971 parse_ns=55048658 total_ns=254654763
+token=DetailLab-1796320406-47062-network sample=3 mode=network plan=SCAN_details bytes=414926 db_ns=5672291 net_ns=191236240 parse_ns=73099322 total_ns=270054548
+token=DetailLab-1796320406-47062-network sample=4 mode=network plan=SCAN_details bytes=414926 db_ns=6062968 net_ns=212759149 parse_ns=89249563 total_ns=308114022

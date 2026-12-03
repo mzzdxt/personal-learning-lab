@@ -1,0 +1,6 @@
+mode	plan	bytes	requests	db_ms	http_ms	parse_ms	data_ready_ms
+baseline	SCAN_details	414926	5	5.397	55.206	63.284	121.085
+network	SCAN_details	414926	5	5.672	194.913	73.099	270.055
+index	SEARCH_details_USING_INDEX_details_by_id_(item_id=?)	414926	5	0.306	55.403	61.546	120.938
+stream	SCAN_details	414926	5	4.922	56.827	13.407	74.587
+cached	SCAN_details	414926	1	4.861	0.002	68.032	72.974

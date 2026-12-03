@@ -1,0 +1,5 @@
+token=DetailLab-1796320406-47062-index sample=0 mode=index plan=SEARCH_details_USING_INDEX_details_by_id_(item_id=?) bytes=414926 db_ns=596961 net_ns=58750770 parse_ns=61545891 total_ns=120937538
+token=DetailLab-1796320406-47062-index sample=1 mode=index plan=SEARCH_details_USING_INDEX_details_by_id_(item_id=?) bytes=414926 db_ns=223101 net_ns=51912849 parse_ns=59177584 total_ns=111350604
+token=DetailLab-1796320406-47062-index sample=2 mode=index plan=SEARCH_details_USING_INDEX_details_by_id_(item_id=?) bytes=414926 db_ns=306332 net_ns=52539600 parse_ns=53899921 total_ns=106786212
+token=DetailLab-1796320406-47062-index sample=3 mode=index plan=SEARCH_details_USING_INDEX_details_by_id_(item_id=?) bytes=414926 db_ns=330993 net_ns=59977596 parse_ns=61883614 total_ns=122228371
+token=DetailLab-1796320406-47062-index sample=4 mode=index plan=SEARCH_details_USING_INDEX_details_by_id_(item_id=?) bytes=414926 db_ns=255407 net_ns=55402743 parse_ns=70058147 total_ns=125752542

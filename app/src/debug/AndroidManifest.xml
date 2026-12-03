@@ -1,10 +1,12 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <application>
+    <uses-permission android:name="android.permission.INTERNET" />
+    <application android:usesCleartextTraffic="true">
         <activity android:name=".TraceProbeActivity" android:exported="true" />
         <activity android:name=".StartupWorkActivity" android:exported="true" />
         <activity android:name=".ScrollProbeActivity" android:exported="true" />
         <activity android:name=".MemoryProbeActivity" android:exported="true" />
         <activity android:name=".AnrProbeActivity" android:exported="true" />
         <service android:name=".AnrDelayService" android:process=":anr" android:exported="false" />
+        <activity android:name=".DetailLoadActivity" android:exported="true" />
     </application>
 </manifest>

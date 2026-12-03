@@ -21,6 +21,17 @@ TRACE_PROCESSOR=/path/to/trace_processor ./labs/capstone-release-regression/run.
 3. 一次解码后按组建立内存索引，再按原位置还原列表顺序。回归前后检查渲染输入的行数和顺序校验值，在 trace 核对解码只剩一次、首帧前的长计算阶段已收缩。
 4. 用同一门槛复测完整冷启动。首次候选仍超限时保留报告，再用同 APK 控制轮和候选轮在同一配置重复五次。原门槛不变。再次通过后，仍保留首次超限和重跑数据。
 
-单次 trace 解决归因，发布门槛使用多次冷启动。滚动反馈需以 `scrollFeed` Macrobenchmark 单独复现，并按帧超期与 Surface 对照。在发布环境，按目标设备层持续观测 TTID、内容就绪、滚动、错误率和内容一致性；门槛反复超限、旧版对照漂移或数据缺失时暂停扩大灰度，确认负向影响后回滚。
+## 单独核对滚动与发布判定
+
+单次 trace 解决归因，发布门槛使用多次冷启动。滚动反馈使用已有的 `scrollFeed` Macrobenchmark。每轮在列表可见之后，按相同动作向下滚动。读取 `FrameTimingMetric` 的帧耗时和超期数据，并核对每组录制的迭代数。模拟器命令如下，依次把 `baseline` 置换为 `regressed` 或 `fixed`，每次保存一份 benchmark 输出供比较。
+
+```bash
+./gradlew :macrobenchmark:connectedBenchmarkAndroidTest \
+  -PfeedReleaseExperiment=baseline \
+  '-Pandroid.testInstrumentationRunnerArguments.class=dev.learninglab.performance.benchmark.FeedBenchmark#scrollFeed' \
+  '-Pandroid.testInstrumentationRunnerArguments.androidx.benchmark.suppressErrors=EMULATOR'
+```
+
+在发布环境，按目标设备层持续观测 TTID、内容就绪、滚动、错误率和内容一致性。门槛反复超限、旧版对照漂移或数据缺失时暂停扩大灰度，确认负向影响后回滚。
 
 [本次实测与发布判定](results.md) · [回归门槛实验](../12-regression-gate/README.md)

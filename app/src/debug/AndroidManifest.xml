@@ -1,5 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
 
@@ -33,5 +35,6 @@
         <activity android:name=".InputDelayActivity" android:exported="true" />
         <activity android:name=".CatalogStartupActivity" android:exported="true" />
         <service android:name=".CatalogSnapshotService" android:process=":catalog" android:exported="false" />
+        <activity android:name=".CameraProbeActivity" android:exported="true" />
     </application>
 </manifest>

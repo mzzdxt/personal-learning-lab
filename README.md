@@ -18,5 +18,6 @@
 | [10 · 后台刷新为什么可能更耗电？](articles/10-background-refresh.md) | [对照轮询与批量后台刷新](labs/10-background-refresh/README.md) |
 | [11 · 线上只有某类设备变慢，怎样确认？](articles/11-observe-field-data.md) | [拆分版本、设备和场景的现场指标](labs/11-observe-field-data/README.md) |
 | [12 · 怎样让性能回归在发布前暴露？](articles/12-regression-gate.md) | [用同版本波动校准门槛并验证回归](labs/12-regression-gate/README.md) |
+| [13 · 怎样确认卡顿来自 GPU 工作？](articles/13-gpu-workload.md) | [对照 GPU 提交、围栏与交换序列](labs/13-gpu-workload/README.md) |
 
 使用 JDK 17、Android SDK 36 和 Gradle Wrapper，应用与测量代码分别位于 `app/` 和 `macrobenchmark/`。模拟器用来跑通测量流程，发布性能基线以真机样本为准。

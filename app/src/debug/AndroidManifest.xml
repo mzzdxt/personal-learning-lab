@@ -15,5 +15,6 @@
             android:name=".FeedRefreshJob"
             android:exported="false"
             android:permission="android.permission.BIND_JOB_SERVICE" />
+        <activity android:name=".GpuPassActivity" android:exported="true" />
     </application>
 </manifest>

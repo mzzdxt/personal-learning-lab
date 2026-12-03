@@ -1,0 +1,2 @@
+token=StartLab-1796318581-45168-idle_service event=attempt importance=300
+token=StartLab-1796318581-45168-idle_service event=outcome=denied exception=BackgroundServiceStartNotAllowedException

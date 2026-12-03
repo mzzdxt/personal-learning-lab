@@ -1,0 +1,7 @@
+Starting: Intent { cmp=dev.learninglab.framework/.ServiceStartActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: dev.learninglab.framework/.ServiceStartActivity
+TotalTime: 2386
+WaitTime: 2397
+Complete

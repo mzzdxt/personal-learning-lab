@@ -1,5 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+
     <application>
         <activity
             android:name=".BinderProbeActivity"
@@ -9,5 +12,11 @@
         <activity android:name=".TaskProbeActivity" android:exported="true" />
         <activity android:name=".TaskOverlayActivity" android:exported="false" />
         <activity android:name=".ProcessLabActivity" android:exported="true" />
+        <activity android:name=".ServiceStartActivity" android:exported="true" />
+        <service
+            android:name=".LabStartedService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+        <receiver android:name=".ServiceStartReceiver" android:exported="true" />
     </application>
 </manifest>

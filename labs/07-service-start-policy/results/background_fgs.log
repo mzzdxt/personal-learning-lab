@@ -1,0 +1,2 @@
+token=StartLab-1796318588-45168-background_fgs event=attempt importance=300
+token=StartLab-1796318588-45168-background_fgs event=outcome=denied exception=ForegroundServiceStartNotAllowedException

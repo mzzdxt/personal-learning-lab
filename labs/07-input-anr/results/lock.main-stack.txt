@@ -1,0 +1,23 @@
+"main" prio=5 tid=1 Blocked
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x73550f98 self=0x72cd1a1817b0
+  | sysTid=12948 nice=-10 cgrp=top-app sched=0/0 handle=0x72cf12179088
+  | state=S schedstat=( 915536958 280191143 395 ) utm=46 stm=45 core=1 HZ=100
+  | stack=0x7ffdd478a000-0x7ffdd478c000 stackSize=8188KB
+  | held mutexes=
+  at dev.learninglab.performance.AnrProbeActivity.blockOnLock$lambda$0$0$0$0$0(AnrProbeActivity.kt:74)
+  - waiting to lock <0x0b407d6b> (a java.lang.Object) held by thread 20
+  at dev.learninglab.performance.AnrProbeActivity.$r8$lambda$c204ewxQt21YmjG7ejZZYR5JjVo(unavailable:0)
+  at dev.learninglab.performance.AnrProbeActivity$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
+  at dev.learninglab.performance.AnrProbeActivityKt.anrTrace(AnrProbeActivity.kt:115)
+  at dev.learninglab.performance.AnrProbeActivityKt.access$anrTrace(AnrProbeActivity.kt:1)
+  at dev.learninglab.performance.AnrProbeActivity.blockOnLock$lambda$0$0$0$0(AnrProbeActivity.kt:72)
+  at dev.learninglab.performance.AnrProbeActivity.$r8$lambda$QQYk5wAFWDzZyJvocDWmJprvW_8(unavailable:0)
+  at dev.learninglab.performance.AnrProbeActivity$$ExternalSyntheticLambda5.run(D8$$SyntheticClass:0)
+  at android.os.Handler.handleCallback(Handler.java:995)
+  at android.os.Handler.dispatchMessage(Handler.java:103)
+  at android.os.Looper.loopOnce(Looper.java:248)
+  at android.os.Looper.loop(Looper.java:338)
+  at android.app.ActivityThread.main(ActivityThread.java:9067)
+  at java.lang.reflect.Method.invoke(Native method)
+  at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+  at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)

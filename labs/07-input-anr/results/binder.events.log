@@ -1,0 +1,5 @@
+token=AnrLab-1796319303-45904-binder event=blocking pid=13083 tid=13083 uptime_ms=8069366
+token=AnrLab-1796319303-45904-binder event=remote_enter pid=13109 tid=13120 uptime_ms=8069368
+token=AnrLab-1796319303-45904-binder event=remote_exit pid=13109 tid=13120 uptime_ms=8078870
+token=AnrLab-1796319303-45904-binder event=finished pid=13083 tid=13083 uptime_ms=8078871
+token=AnrLab-1796319303-45904-binder event=input_delivered pid=13083 tid=13083 uptime_ms=8078877

@@ -1,0 +1,5 @@
+"name","pid","tid","wall_ms","state","overlap_ms"
+"FeedAnr/BinderOnMain",13083,13083,9505.908000,"S",9502.285000
+"FeedAnr/BinderOnMain",13083,13083,9505.908000,"R+",2.288000
+"FeedAnr/BinderOnMain",13083,13083,9505.908000,"Running",0.953000
+"FeedAnr/BinderOnMain",13083,13083,9505.908000,"R",0.382000

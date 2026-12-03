@@ -4,5 +4,7 @@
         <activity android:name=".StartupWorkActivity" android:exported="true" />
         <activity android:name=".ScrollProbeActivity" android:exported="true" />
         <activity android:name=".MemoryProbeActivity" android:exported="true" />
+        <activity android:name=".AnrProbeActivity" android:exported="true" />
+        <service android:name=".AnrDelayService" android:process=":anr" android:exported="false" />
     </application>
 </manifest>

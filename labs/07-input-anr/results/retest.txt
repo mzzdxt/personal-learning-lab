@@ -1,0 +1,3 @@
+lock: input timeout confirmed; main stack matches the experiment
+binder: input timeout confirmed; main stack matches the experiment
+worker: input arrived while remote work remained in progress

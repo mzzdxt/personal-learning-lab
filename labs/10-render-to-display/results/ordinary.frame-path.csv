@@ -1,0 +1,91 @@
+"id","surface_frame_token","display_frame_token","app_jank","sf_jank","app_deadline_delta_ms","sf_actual_ms"
+12259,138345,138389,"SurfaceFlinger CPU Deadline Missed, App Deadline Missed","SurfaceFlinger CPU Deadline Missed",18.299000,33.656000
+12385,138360,138398,"SurfaceFlinger CPU Deadline Missed, Buffer Stuffing","SurfaceFlinger CPU Deadline Missed",30.698000,31.997000
+12542,138368,138400,"SurfaceFlinger CPU Deadline Missed, Buffer Stuffing","SurfaceFlinger CPU Deadline Missed",48.157000,31.031000
+12935,138382,138409,"Prediction Error, Buffer Stuffing","Prediction Error",62.676000,23.559000
+13291,138391,138410,"Prediction Error, App Deadline Missed, Buffer Stuffing","Prediction Error",85.016000,24.809000
+13690,138401,138425,"SurfaceFlinger CPU Deadline Missed, App Deadline Missed, Buffer Stuffing","SurfaceFlinger CPU Deadline Missed",84.719000,26.147000
+13817,138411,138426,"Prediction Error, App Deadline Missed, Buffer Stuffing","Prediction Error",46.681000,33.266000
+14124,138418,138442,"Display HAL, Buffer Stuffing","Display HAL",44.473000,31.305000
+14302,138427,138451,"Display HAL, Buffer Stuffing","Display HAL",31.007000,32.377000
+14490,138435,138460,"Display HAL, Buffer Stuffing","Display HAL",46.511000,29.956000
+14720,138443,138476,"Display HAL, Buffer Stuffing","Display HAL",57.924000,26.469000
+14987,138452,138484,"Prediction Error, Buffer Stuffing","Prediction Error",62.445000,27.334000
+15275,138461,138487,"Prediction Error, Buffer Stuffing","Prediction Error",60.832000,28.344000
+15539,138469,138503,"Prediction Error, Buffer Stuffing","Prediction Error",61.243000,27.025000
+15789,138478,138505,"Display HAL, Buffer Stuffing","Display HAL",59.104000,28.667000
+16068,138488,138514,"Display HAL, Buffer Stuffing","Display HAL",60.127000,28.028000
+16309,138496,138523,"Prediction Error, Buffer Stuffing","Prediction Error",72.389000,26.824000
+16588,138506,138532,"Prediction Error, Buffer Stuffing","Prediction Error",57.108000,27.573000
+16891,138515,138548,"Display HAL, Buffer Stuffing","Display HAL",60.471000,29.764000
+17115,138524,138563,"Prediction Error, Buffer Stuffing","Prediction Error",57.462000,26.885000
+17415,138533,138573,"Prediction Error, Buffer Stuffing","Prediction Error",58.417000,26.062000
+17682,138549,138575,"Prediction Error, Buffer Stuffing","Prediction Error",56.443000,25.325000
+17942,138557,138584,"SurfaceFlinger CPU Deadline Missed, Buffer Stuffing","SurfaceFlinger CPU Deadline Missed",57.696000,27.198000
+18225,138566,138593,"Display HAL, Buffer Stuffing","Display HAL",72.401000,28.428000
+18519,138576,138602,"Display HAL, Buffer Stuffing","Display HAL",57.377000,29.387000
+18772,138585,138611,"Prediction Error, Buffer Stuffing","Prediction Error",58.949000,27.772000
+19009,138594,138627,"Prediction Error, Buffer Stuffing","Prediction Error",58.158000,27.565000
+19311,138603,138636,"Prediction Error, Buffer Stuffing","Prediction Error",55.608000,26.034000
+19528,138612,138638,"Display HAL, Buffer Stuffing","Display HAL",56.334000,27.710000
+19760,138620,138654,"Prediction Error, Buffer Stuffing","Prediction Error",72.478000,28.420000
+20043,138629,138656,"Prediction Error, Buffer Stuffing","Prediction Error",74.010000,27.043000
+20306,138639,138665,"Prediction Error, Buffer Stuffing","Prediction Error",55.851000,26.586000
+20578,138647,138681,"Display HAL, Buffer Stuffing","Display HAL",71.954000,29.121000
+20826,138657,138690,"Display HAL, Buffer Stuffing","Display HAL",55.377000,28.853000
+21074,138666,138692,"Display HAL, Buffer Stuffing","Display HAL",58.242000,30.050000
+21336,138674,138701,"Display HAL, Buffer Stuffing","Display HAL",75.305000,30.137000
+21614,138683,138710,"Prediction Error, Buffer Stuffing","Prediction Error",75.555000,27.924000
+21897,138693,138719,"Prediction Error, Buffer Stuffing","Prediction Error",58.298000,27.699000
+22155,138702,138728,"Display HAL, Buffer Stuffing","Display HAL",56.505000,29.494000
+22394,138711,138737,"Prediction Error, Buffer Stuffing","Prediction Error",55.814000,27.801000
+22642,138720,138753,"Display HAL, Buffer Stuffing","Display HAL",55.915000,27.187000
+22917,138729,138762,"Display HAL, Buffer Stuffing","Display HAL",56.224000,26.779000
+23182,138738,138764,"Prediction Error, Buffer Stuffing","Prediction Error",57.685000,30.596000
+23411,138746,138773,"Prediction Error, Buffer Stuffing","Prediction Error",57.615000,26.067000
+23745,138755,138781,"SurfaceFlinger CPU Deadline Missed, App Deadline Missed, Buffer Stuffing","SurfaceFlinger CPU Deadline Missed",97.374000,35.032000
+23959,138766,138790,"Display HAL, Buffer Stuffing","Display HAL",47.669000,32.936000
+24181,138774,138799,"Display HAL, Buffer Stuffing","Display HAL",63.159000,31.810000
+24413,138783,138815,"Prediction Error, Buffer Stuffing","Prediction Error",45.069000,32.792000
+24632,138791,138817,"SurfaceFlinger CPU Deadline Missed, Buffer Stuffing","SurfaceFlinger CPU Deadline Missed",61.295000,36.959000
+24908,138800,138833,"SurfaceFlinger CPU Deadline Missed, Buffer Stuffing","SurfaceFlinger CPU Deadline Missed",65.050000,35.961000
+25190,138808,138835,"SurfaceFlinger CPU Deadline Missed, Buffer Stuffing","SurfaceFlinger CPU Deadline Missed",65.403000,42.013000
+25431,138818,138844,"SurfaceFlinger CPU Deadline Missed, Buffer Stuffing","SurfaceFlinger CPU Deadline Missed",66.701000,39.104000
+25687,138826,138853,"Prediction Error, Buffer Stuffing","Prediction Error",67.918000,39.961000
+25949,138836,138869,"Prediction Error, Buffer Stuffing","Prediction Error",60.415000,41.700000
+26213,138845,138871,"SurfaceFlinger CPU Deadline Missed, Buffer Stuffing","SurfaceFlinger CPU Deadline Missed",60.894000,40.913000
+26412,138854,138880,"SurfaceFlinger CPU Deadline Missed, Buffer Stuffing","SurfaceFlinger CPU Deadline Missed",70.626000,37.722000
+26661,138862,138888,"Display HAL, App Deadline Missed, Buffer Stuffing","Display HAL",90.790000,29.626000
+26964,138872,138896,"SurfaceFlinger CPU Deadline Missed, App Deadline Missed, Buffer Stuffing","SurfaceFlinger CPU Deadline Missed",91.173000,29.213000
+27179,138881,138905,"Prediction Error, Buffer Stuffing","Prediction Error",52.236000,25.357000
+27428,138889,138914,"Prediction Error, Buffer Stuffing","Prediction Error",70.520000,25.556000
+27677,138897,138923,"Display HAL, Buffer Stuffing","Display HAL",54.193000,29.066000
+27919,138906,138939,"SurfaceFlinger CPU Deadline Missed, Buffer Stuffing","SurfaceFlinger CPU Deadline Missed",54.138000,25.557000
+28156,138915,138941,"SurfaceFlinger CPU Deadline Missed, Buffer Stuffing","SurfaceFlinger CPU Deadline Missed",54.910000,29.131000
+28398,138924,138950,"Display HAL, Buffer Stuffing","Display HAL",54.906000,28.687000
+28694,138932,138966,"Prediction Error, Buffer Stuffing","Prediction Error",70.902000,24.192000
+28936,138942,138975,"Prediction Error, Buffer Stuffing","Prediction Error",53.455000,26.176000
+29146,138951,138977,"Prediction Error, Buffer Stuffing","Prediction Error",52.975000,28.019000
+29425,138959,138993,"Prediction Error, Buffer Stuffing","Prediction Error",70.135000,25.443000
+29689,138968,138995,"Prediction Error, Buffer Stuffing","Prediction Error",70.633000,25.969000
+29909,138978,139011,"Prediction Error, Buffer Stuffing","Prediction Error",53.881000,24.169000
+30192,138986,139013,"Prediction Error, Buffer Stuffing","Prediction Error",69.350000,26.658000
+30427,138996,139029,"Prediction Error, Buffer Stuffing","Prediction Error",53.850000,26.315000
+30676,139004,139038,"Prediction Error, Buffer Stuffing","Prediction Error",72.747000,25.666000
+30947,139014,139047,"Prediction Error, Buffer Stuffing","Prediction Error",55.129000,27.193000
+31173,139022,139049,"Prediction Error, Buffer Stuffing","Prediction Error",75.853000,25.448000
+31415,139031,139058,"Prediction Error, Buffer Stuffing","Prediction Error",70.130000,23.510000
+31742,139040,139067,"Prediction Error, Buffer Stuffing","Prediction Error",70.314000,24.303000
+31983,139050,139083,"Prediction Error, Buffer Stuffing","Prediction Error",50.484000,23.373000
+32227,139059,139092,"Prediction Error, Buffer Stuffing","Prediction Error",51.560000,23.380000
+32492,139068,139101,"Prediction Error, Buffer Stuffing","Prediction Error",51.257000,25.100000
+32718,139076,139103,"Prediction Error, Buffer Stuffing","Prediction Error",68.139000,23.857000
+32958,139085,139112,"Prediction Error, Buffer Stuffing","Prediction Error",69.581000,23.389000
+33258,139094,139128,"Prediction Error, Buffer Stuffing","Prediction Error",67.661000,25.911000
+33527,139104,139130,"SurfaceFlinger CPU Deadline Missed, Buffer Stuffing","SurfaceFlinger CPU Deadline Missed",51.076000,26.529000
+33737,139113,139139,"Prediction Error, App Deadline Missed, Buffer Stuffing","Prediction Error",74.236000,26.608000
+34057,139121,139155,"Prediction Error, Buffer Stuffing","Prediction Error",77.084000,28.595000
+34300,139131,139164,"Prediction Error, Buffer Stuffing","Prediction Error",56.614000,28.491000
+34510,139140,139173,"Display HAL, Buffer Stuffing","Display HAL",63.525000,31.966000
+34786,139148,139175,"Display HAL, Buffer Stuffing","Display HAL",77.288000,29.347000
+35055,139157,139177,"Prediction Error, Buffer Stuffing","Prediction Error",60.137000,22.987000

@@ -1,0 +1,3 @@
+mode	app_frames	matched_surfaceflinger	app_deadline_missed	ui_do_frame	render_thread	injected_draws
+ordinary	90	90	8	159	90	0
+delayed	89	89	17	164	90	18

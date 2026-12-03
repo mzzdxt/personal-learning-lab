@@ -29,5 +29,6 @@
             android:exported="true"
             android:permission="dev.learninglab.framework.permission.ACCESS_LAB_DETAIL" />
         <activity android:name=".WindowFocusActivity" android:exported="true" />
+        <activity android:name=".RenderLabActivity" android:exported="true" />
     </application>
 </manifest>

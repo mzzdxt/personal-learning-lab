@@ -1,0 +1,5 @@
+"stage","count","max_ms"
+"Choreographer.doFrame",164,52.210000
+"RenderLab/onDraw",72,8.388000
+"RenderLab/onDrawSlow",18,36.589000
+"RenderThread.DrawFrame",90,54.584000

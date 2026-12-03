@@ -1,0 +1,11 @@
+# 从 Android 应用开发到性能优化
+
+面向已经做过 Android 应用的开发者。用同一个 Kotlin 信息流项目训练测量、归因、修复、复测、线上监控和回归治理。
+
+[完整学习路线与验收标准](docs/roadmap.md)
+
+| 笔记 | 配套实验 |
+| --- | --- |
+| [01 · “变慢了”怎么量？](articles/01-measure-a-baseline.md) | [建立启动与滚动的 Macrobenchmark 基线](labs/01-measure-a-baseline/README.md) |
+
+使用 JDK 17、Android SDK 36 和 Gradle Wrapper，应用与测量代码分别位于 `app/` 和 `macrobenchmark/`。模拟器用来跑通测量流程，发布性能基线以真机样本为准。

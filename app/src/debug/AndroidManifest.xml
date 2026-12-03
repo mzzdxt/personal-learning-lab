@@ -1,5 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <application android:usesCleartextTraffic="true">
         <activity android:name=".TraceProbeActivity" android:exported="true" />
         <activity android:name=".StartupWorkActivity" android:exported="true" />
@@ -9,5 +10,10 @@
         <service android:name=".AnrDelayService" android:process=":anr" android:exported="false" />
         <activity android:name=".DetailLoadActivity" android:exported="true" />
         <activity android:name=".SustainLabActivity" android:exported="true" />
+        <activity android:name=".RefreshScheduleActivity" android:exported="true" />
+        <service
+            android:name=".FeedRefreshJob"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
     </application>
 </manifest>

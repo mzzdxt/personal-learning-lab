@@ -1,6 +1,7 @@
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
+    id("org.jetbrains.kotlin.plugin.compose")
 }
 
 val profileExperiment = providers.gradleProperty("profileExperiment").orNull
@@ -40,6 +41,10 @@ android {
         }
     }
 
+    buildFeatures {
+        compose = true
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -54,4 +59,10 @@ if (profileExperiment != null) {
     dependencies {
         add("benchmarkImplementation", "androidx.profileinstaller:profileinstaller:1.4.1")
     }
+}
+
+dependencies {
+    debugImplementation("androidx.activity:activity:1.13.0")
+    debugImplementation("androidx.compose.foundation:foundation:1.11.2")
+    debugImplementation("androidx.recyclerview:recyclerview:1.3.0")
 }

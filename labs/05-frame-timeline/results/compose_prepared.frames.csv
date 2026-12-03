@@ -1,0 +1,60 @@
+"id","surface_frame_token","display_frame_token","jank_type","actual_ms","overrun_ms"
+291,82041,82077,"SurfaceFlinger CPU Deadline Missed, App Deadline Missed",38.332000,25.062000
+433,82055,82100,"SurfaceFlinger CPU Deadline Missed, Buffer Stuffing",32.063000,25.152000
+991,82085,82115,"SurfaceFlinger CPU Deadline Missed, App Deadline Missed, Buffer Stuffing",39.850000,68.732000
+1211,82108,82151,"Display HAL, App Deadline Missed, Buffer Stuffing",53.030000,43.789000
+1482,82123,82174,"Prediction Error, Buffer Stuffing",34.217000,40.551000
+1695,82144,82197,"SurfaceFlinger CPU Deadline Missed, Buffer Stuffing",48.974000,46.764000
+2025,82167,82220,"Prediction Error, Buffer Stuffing",50.976000,51.598000
+2332,82190,82249,"SurfaceFlinger CPU Deadline Missed, App Deadline Missed, Buffer Stuffing",93.081000,87.607000
+2652,82205,82258,"SurfaceFlinger CPU Deadline Missed, Buffer Stuffing",68.745000,78.944000
+3028,82228,82260,"Prediction Error, Buffer Stuffing",56.610000,87.223000
+3694,82261,82268,"Prediction Error, App Deadline Missed",25.282000,15.699000
+4289,82290,82297,"SurfaceFlinger CPU Deadline Missed",11.664000,-1.882000
+4467,82305,82340,"Prediction Error, App Deadline Missed",42.074000,29.416000
+4685,82319,82363,"Prediction Error, Buffer Stuffing",31.820000,23.499000
+5105,82348,82393,"SurfaceFlinger CPU Deadline Missed, Buffer Stuffing",26.052000,25.851000
+5349,82371,82416,"SurfaceFlinger CPU Deadline Missed, Buffer Stuffing",45.028000,31.038000
+5567,82386,82432,"SurfaceFlinger CPU Deadline Missed, App Deadline Missed, Buffer Stuffing",67.503000,55.036000
+5980,82401,82461,"Prediction Error, App Deadline Missed, Buffer Stuffing",75.557000,98.561000
+6226,82425,82463,"SurfaceFlinger CPU Deadline Missed, Buffer Stuffing",65.209000,62.380000
+6761,82447,82493,"SurfaceFlinger CPU Deadline Missed, Buffer Stuffing",34.889000,67.364000
+7003,82471,82508,"SurfaceFlinger CPU Deadline Missed, App Deadline Missed, Buffer Stuffing",72.867000,61.467000
+7311,82486,82509,"SurfaceFlinger CPU Deadline Missed, Buffer Stuffing",56.962000,62.167000
+7745,82501,82510,"Display HAL, App Deadline Missed, Buffer Stuffing",35.376000,79.801000
+8393,82518,82539,"Prediction Error, App Deadline Missed",21.513000,8.372000
+8555,82532,82569,"Prediction Error, Buffer Stuffing",28.245000,15.474000
+8712,82547,82592,"SurfaceFlinger CPU Deadline Missed, Buffer Stuffing",40.532000,29.254000
+8966,82562,82601,"Prediction Error, Buffer Stuffing",53.311000,47.561000
+9443,82577,82630,"Prediction Error, App Deadline Missed, Buffer Stuffing",52.751000,97.051000
+9915,82616,82652,"SurfaceFlinger CPU Deadline Missed, App Deadline Missed, Buffer Stuffing",39.871000,49.740000
+10186,82638,82674,"Display HAL, App Deadline Missed, Buffer Stuffing",56.392000,61.942000
+10587,82660,82696,"SurfaceFlinger CPU Deadline Missed, App Deadline Missed, Buffer Stuffing",39.053000,65.111000
+10864,82682,82726,"SurfaceFlinger CPU Deadline Missed, App Deadline Missed, Buffer Stuffing",40.993000,44.262000
+11083,82704,82741,"SurfaceFlinger CPU Deadline Missed, App Deadline Missed, Buffer Stuffing",82.741000,70.907000
+11340,82719,82742,"Display HAL, App Deadline Missed, Buffer Stuffing",81.642000,82.198000
+11889,82734,82750,"Display HAL, App Deadline Missed, Buffer Stuffing",44.612000,96.543000
+12086,82743,82766,"SurfaceFlinger CPU Deadline Missed, Buffer Stuffing",21.400000,9.106000
+12263,82751,82775,"SurfaceFlinger CPU Deadline Missed, Buffer Stuffing",38.002000,26.088000
+12416,82759,82784,"SurfaceFlinger CPU Deadline Missed, Buffer Stuffing",54.011000,45.086000
+12643,82767,82786,"SurfaceFlinger CPU Deadline Missed, Buffer Stuffing",53.214000,63.970000
+13068,82776,82802,"Unknown Jank",36.801000,68.947000
+13301,82787,82810,"SurfaceFlinger CPU Deadline Missed, Buffer Stuffing",43.730000,36.615000
+13425,82795,82818,"Prediction Error, App Deadline Missed, Buffer Stuffing",84.519000,79.905000
+13688,82803,82819,"Prediction Error, App Deadline Missed, Buffer Stuffing",90.969000,113.648000
+14047,82811,82835,"SurfaceFlinger CPU Deadline Missed, Buffer Stuffing",31.256000,82.107000
+14196,82820,82844,"Buffer Stuffing",49.398000,36.222000
+14366,82828,82852,"Prediction Error, App Deadline Missed, Buffer Stuffing",89.896000,81.461000
+14654,82836,82861,"SurfaceFlinger CPU Deadline Missed, Buffer Stuffing",68.833000,79.282000
+14883,82845,82870,"Prediction Error, Buffer Stuffing",60.977000,85.783000
+15123,82853,82878,"SurfaceFlinger CPU Deadline Missed, App Deadline Missed, Buffer Stuffing",82.062000,90.034000
+15368,82862,82887,"Prediction Error, Buffer Stuffing",61.519000,73.622000
+15946,82871,82923,"Prediction Error, App Deadline Missed, Buffer Stuffing",56.680000,116.866000
+16205,82895,82946,"SurfaceFlinger CPU Deadline Missed, Buffer Stuffing",45.799000,46.444000
+16456,82916,82969,"App Deadline Missed, Buffer Stuffing",67.251000,65.311000
+16779,82931,82984,"SurfaceFlinger CPU Deadline Missed, App Deadline Missed, Buffer Stuffing",96.293000,103.644000
+17083,82954,82993,"Prediction Error, Buffer Stuffing",69.052000,84.500000
+17681,82970,83029,"Prediction Error, App Deadline Missed, Buffer Stuffing",57.981000,98.473000
+17906,83001,83052,"SurfaceFlinger CPU Deadline Missed, Buffer Stuffing",56.712000,49.899000
+18138,83015,83061,"SurfaceFlinger CPU Deadline Missed, Buffer Stuffing",58.717000,69.573000
+18663,83037,83083,"Display HAL, App Deadline Missed, Buffer Stuffing",72.063000,108.057000

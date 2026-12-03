@@ -1,0 +1,4 @@
+mode	frames	with_expected	p95_overrun_ms	app_deadline_missed	composition_deadline_missed	row_prepare_slices
+compose_inline	77	77	110.461	33	38	19
+compose_prepared	59	59	108.057	28	31	0
+recycler	60	60	112.612	25	34	0

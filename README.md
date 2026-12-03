@@ -10,5 +10,6 @@
 | [02 · 这段时间花在哪了？](articles/02-read-a-system-trace.md) | [用线程状态分辨 UI 延迟](labs/02-read-a-system-trace/README.md) |
 | [03 · 首页为什么迟迟不可用？](articles/03-first-frame-and-content-ready.md) | [分开测首帧、内容就绪与首次操作](labs/03-first-frame-and-content-ready/README.md) |
 | [04 · Baseline Profile、Startup Profile 和 R8 各改变了什么？](articles/04-profiles-and-r8.md) | [把编译、DEX 布局与构建优化拆开](labs/04-profiles-and-r8/README.md) |
+| [05 · 同样是滚动卡顿，瓶颈在哪一环？](articles/05-frame-timeline.md) | [对照 Compose 与 RecyclerView 的帧时间线](labs/05-frame-timeline/README.md) |
 
 使用 JDK 17、Android SDK 36 和 Gradle Wrapper，应用与测量代码分别位于 `app/` 和 `macrobenchmark/`。模拟器用来跑通测量流程，发布性能基线以真机样本为准。

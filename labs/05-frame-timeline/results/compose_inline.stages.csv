@@ -1,0 +1,4 @@
+"stage","slices","total_ms"
+"FeedRow.prepare",19,84.351000
+"RenderThread DrawFrame",83,2418.519000
+"UI Choreographer doFrame",134,3404.644000

@@ -25,10 +25,11 @@ lunch aosp_cf_x86_64_only_phone-aosp_current-userdebug
 
 ```bash
 m
-sha256sum "$ANDROID_PRODUCT_OUT/system.img" > "$RESULTS/baseline.system.sha256"
+sha256sum "$ANDROID_PRODUCT_OUT/system.img" | awk '{print $1}' > "$RESULTS/baseline.system.sha256"
 launch_cvd --daemon
 
-"$LAB_REPO/labs/14-cuttlefish-framework-change/run.sh" baseline "$APK" "$RESULTS"
+EXPECTED_FRAMEWORK_JAR="$ANDROID_PRODUCT_OUT/system/framework/framework.jar" \
+  "$LAB_REPO/labs/14-cuttlefish-framework-change/run.sh" baseline "$APK" "$RESULTS"
 stop_cvd
 ```
 
@@ -39,13 +40,25 @@ python3 "$LAB_REPO/labs/14-cuttlefish-framework-change/mark_resume.py" "$PWD" --
 git -C frameworks/base diff --check
 git -C frameworks/base diff -- core/java/android/app/ActivityThread.java > "$RESULTS/framework-change.diff"
 m
-sha256sum "$ANDROID_PRODUCT_OUT/system.img" > "$RESULTS/patched.system.sha256"
+sha256sum "$ANDROID_PRODUCT_OUT/system.img" | awk '{print $1}' > "$RESULTS/patched.system.sha256"
 launch_cvd --daemon
 
-"$LAB_REPO/labs/14-cuttlefish-framework-change/run.sh" patched "$APK" "$RESULTS"
-cmp "$RESULTS/baseline.apk.sha256" "$RESULTS/patched.apk.sha256"
+EXPECTED_FRAMEWORK_JAR="$ANDROID_PRODUCT_OUT/system/framework/framework.jar" \
+  "$LAB_REPO/labs/14-cuttlefish-framework-change/run.sh" patched "$APK" "$RESULTS"
+python3 - "$RESULTS" <<'PYCOMPARE'
+from pathlib import Path
+import sys
+
+results = Path(sys.argv[1])
+for field, same in (("installed-apk.sha256", True), ("boot-id.txt", False), ("system.sha256", False)):
+    baseline = (results / f"baseline.{field}").read_text().strip()
+    patched = (results / f"patched.{field}").read_text().strip()
+    if not baseline or not patched or (baseline == patched) != same:
+        raise SystemExit(f"Unexpected baseline/patched comparison: {field}")
+print("Matched installed APK; distinct Android boots and system images.")
+PYCOMPARE
 ```
 
-第二次开机后同样等待启动完成，并核对 ADB 序列号。脚本逐次验证三次冷启动的应用恢复日志。原版没有新增标记，修改版在同一 PID 的主线程出现一次，且位于应用恢复标记之后。系统镜像哈希应不同。运行 fingerprint、incremental 和包路径用于事后确认取样对象；Cuttlefish 本地构建配置也可能让两份镜像产生相同 fingerprint。若实验需要进一步核对实际运行产物，可在专用实例两边保存设备上 `/system/framework/framework.jar` 的 SHA-256。
+第二次开机后同样等待启动完成，并核对 ADB 序列号。采样前，脚本确认已开机完成，记录 Android kernel boot ID，并校验实际安装的 APK。示例通过 `EXPECTED_FRAMEWORK_JAR` 指定对应构建的暂存 JAR，脚本逐组校验 Android 系统挂载的 JAR 内容。单独执行采样时也可省略该变量，仅保留设备 JAR 哈希。两组最后核对相同的已安装 APK、不同的 boot ID 和不同的系统镜像哈希。运行 fingerprint 和 incremental 作为补充证据。原版的三次冷启动均没有新增标记，修改版每次在应用主线程出现一次，且位于应用恢复标记之后。
 
 [当前验证记录](results.md) · [对应文章](../../articles/14-cuttlefish-framework-change.md)

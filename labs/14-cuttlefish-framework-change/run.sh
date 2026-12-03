@@ -18,11 +18,41 @@ if [[ "$product" != aosp_cf_* || "$type" != userdebug ]]; then
     echo "Expected a userdebug aosp_cf product, found $product/$type" >&2
     exit 1
 fi
+if [[ $(adb shell getprop sys.boot_completed | tr -d '\r') != 1 ]]; then
+    echo 'Wait for sys.boot_completed=1 before collecting samples.' >&2
+    exit 1
+fi
 mkdir -p "$out"
 adb shell getprop ro.build.fingerprint > "$out/$mode.fingerprint.txt"
 adb shell getprop ro.build.version.incremental > "$out/$mode.build.txt"
+boot_id=$(adb shell cat /proc/sys/kernel/random/boot_id | tr -d '\r')
+if [[ ! "$boot_id" =~ ^[[:xdigit:]]{8}(-[[:xdigit:]]{4}){3}-[[:xdigit:]]{12}$ ]]; then
+    echo 'Could not read a valid kernel boot ID.' >&2
+    exit 1
+fi
+printf '%s\n' "$boot_id" > "$out/$mode.boot-id.txt"
+
 sha256sum "$apk" | awk '{print $1}' > "$out/$mode.apk.sha256"
+adb shell sha256sum /system/framework/framework.jar | awk '{print $1}' > "$out/$mode.framework.sha256"
+if [[ -n "${EXPECTED_FRAMEWORK_JAR:-}" ]]; then
+    sha256sum "$EXPECTED_FRAMEWORK_JAR" | awk '{print $1}' > "$out/$mode.built-framework.sha256"
+    if ! cmp -s "$out/$mode.built-framework.sha256" "$out/$mode.framework.sha256"; then
+        echo "Mounted framework.jar differs from the expected $mode build." >&2
+        exit 1
+    fi
+fi
 adb install -r "$apk" >/dev/null
+app_path=$(adb shell pm path "$app" | tr -d '\r' | sed -n 's/^package://p')
+if [[ ! "$app_path" =~ ^/[A-Za-z0-9_./~+=-]+$ ]]; then
+    echo 'Expected a single installed APK from pm path.' >&2
+    exit 1
+fi
+printf '%s\n' "$app_path" > "$out/$mode.apk-path.txt"
+adb shell sha256sum "$app_path" | awk '{print $1}' > "$out/$mode.installed-apk.sha256"
+if ! cmp -s "$out/$mode.apk.sha256" "$out/$mode.installed-apk.sha256"; then
+    echo 'Installed APK does not match the requested input.' >&2
+    exit 1
+fi
 
 for sample in 1 2 3; do
     prefix="$out/$mode.$sample"

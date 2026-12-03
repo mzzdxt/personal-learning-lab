@@ -27,6 +27,9 @@ android {
     }
 
     buildTypes {
+        create("nativeProbe") {
+            initWith(getByName("debug"))
+        }
         create("benchmark") {
             initWith(getByName("release"))
             buildConfigField("String", "FEED_RELEASE_EXPERIMENT", "\"$feedReleaseExperiment\"")
@@ -36,6 +39,10 @@ android {
                 proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
             }
         }
+    }
+
+    sourceSets.named("nativeProbe") {
+        jniLibs.srcDir(layout.buildDirectory.dir("native-lab/apk-libs"))
     }
 
     sourceSets.named("benchmark") {

@@ -3,10 +3,10 @@ const { listDevices, validateAdb } = require('./adb.cjs');
 const { createCapture } = require('./capture.cjs');
 const { createLogDelivery } = require('./log-delivery.cjs');
 
-function bindCapture(window, register, withDialog, diagnostics) {
+function bindCapture(window, register, withDialog, diagnostics, settings) {
   const contents = window.webContents;
   const windowId = window.id;
-  let adbPath = null;
+  let adbPath = settings.adbPath;
   const delivery = createLogDelivery(
     (batch) => { if (!contents.isDestroyed()) contents.send('capture:batch', batch); },
     (result) => {
@@ -27,7 +27,13 @@ function bindCapture(window, register, withDialog, diagnostics) {
     });
     if (result.canceled) return { status: 'canceled' };
     adbPath = await validateAdb(result.filePaths[0]);
-    return { status: 'selected', adbPath };
+    try {
+      await settings.rememberAdb(adbPath);
+      return { status: 'selected', adbPath, persisted: true };
+    } catch (error) {
+      console.error('ADB 路径未写入设置。', error);
+      return { status: 'selected', adbPath, persisted: false };
+    }
   }));
   register('capture:devices', noArgs, () => listDevices(adbPath));
   register('capture:start', (args) => args.length === 1 && typeof args[0] === 'string'

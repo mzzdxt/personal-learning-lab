@@ -1,6 +1,6 @@
 {
   "name": "android-log-workbench",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "main": "main.cjs",
   "scripts": {
@@ -10,9 +10,14 @@
     "verify:capture": "node ../labs/05-background-capture/verify.cjs",
     "test:diagnostics": "node --test ../labs/06-performance-and-diagnostics/diagnostics.test.cjs",
     "measure:capture": "node ../labs/06-performance-and-diagnostics/measure.cjs",
-    "verify:recovery": "node ../labs/06-performance-and-diagnostics/verify-recovery.cjs"
+    "verify:recovery": "node ../labs/06-performance-and-diagnostics/verify-recovery.cjs",
+    "build:release": "node ../labs/07-release/build.cjs",
+    "verify:package": "node ../labs/07-release/verify-package.cjs",
+    "verify:upgrade": "node ../labs/07-release/verify-upgrade.cjs",
+    "test:release": "node --test ../labs/07-release/release.test.cjs"
   },
   "devDependencies": {
+    "@electron/packager": "20.3.1",
     "electron": "45.6.0",
     "playwright-core": "1.65.2"
   }

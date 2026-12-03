@@ -34,6 +34,7 @@ function parseDevices(output) {
 
 async function listDevices(adbPath, signal) {
   if (!adbPath) throw new Error('请先选择 ADB。');
+  await validateAdb(adbPath);
   let stdout;
   try {
     ({ stdout } = await exec(adbPath, ['devices', '-l'], {

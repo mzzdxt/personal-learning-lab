@@ -30,7 +30,7 @@ await window.workbench.export(snapshot);
 
 用户取消时，工作台结束本次请求。用户确认后，先在目标目录下把完整文本写入临时文件，再用 `rename` 提交到目标路径。临时文件和目标位于同一文件系统。在本实验的本地文件系统上，这样可以避免其他进程看到写了一半的目标文件。断电耐久性还需要单独考虑刷盘和目录同步。写入或替换失败时，界面保留编辑内容并恢复操作，最近导出目录也只在文件写成功后才更新。[本地文件实现](../workbench/local-files.cjs) · [Node.js 文件系统 API](https://nodejs.org/api/fs.html)
 
-设置有明确的 `schemaVersion`。读到 v1 时，先检查旧 `exportDirectory`，再把它转成 v2 的 `lastExportDirectory`，用相同的临时文件替换方式提交。读到不认识的版本时，文档仍然可以工作，导出目录恢复到应用默认值，原设置文件保留给能读它的版本。若文件已导出但偏好写入失败，界面单独报告这一结果。[设置迁移与写入](../workbench/settings.cjs)
+设置有明确的 `schemaVersion`。读到 v1 时，先检查旧 `exportDirectory`，再把它转成 `lastExportDirectory`，用相同的临时文件替换方式提交。读到不认识的版本时，文档仍然可以工作，导出目录恢复到应用默认值，原设置文件保留给能读它的版本。若文件已导出但偏好写入失败，界面单独报告这一结果。到第 7 篇，设置会进入 v3，并增加 ADB 路径和迁移备份。[设置迁移与写入](../workbench/settings.cjs) · [双版本演练](07-build-release-and-rollback.md)
 
 ## 从系统打开文件也走同一个入口
 

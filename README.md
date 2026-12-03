@@ -14,6 +14,7 @@
 | [04 · 点下导出后，继续编辑会改变导出的文件吗？](articles/04-desktop-state-and-files.md) | [用日志工作台验证多窗口、导出与设置迁移](labs/04-desktop-data/README.md) |
 | [05 · 一行 Logcat 怎样到达窗口，关闭后谁来收尾？](articles/05-background-capture.md) | [验证真实 Logcat、批量投递与子进程退出](labs/05-background-capture/README.md) |
 | [06 · 日志窗口为什么卡，崩溃后怎么找到证据？](articles/06-performance-and-diagnostics.md) | [测量日志投递并验证渲染进程恢复](labs/06-performance-and-diagnostics/README.md) |
+| [07 · 打包后找不到 ADB，升级和回退怎么验？](articles/07-build-release-and-rollback.md) | [打包、安装和双版本恢复演练](labs/07-release/README.md) |
 
 ## 运行日志工作台
 

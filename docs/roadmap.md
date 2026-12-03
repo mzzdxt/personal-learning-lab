@@ -58,6 +58,8 @@ Electron 是用 HTML、CSS 和 JavaScript 构建桌面应用的框架。Chromium
 
 **动手验收。** 在干净环境安装发布构建，验证启动、采集和导出。准备两个版本和一份旧用户数据，测试升级成功、更新中断和回退后的恢复行为。签名、公证与更新的覆盖按实际产物和平台记录。[Electron 签名](https://www.electronjs.org/docs/latest/tutorial/code-signing) · [Electron 更新](https://www.electronjs.org/docs/latest/tutorial/updates)
 
+[第 7 篇正文](../articles/07-build-release-and-rollback.md) · [实验 07](../labs/07-release/README.md) · [实测记录](../labs/07-release/results.md)
+
 ## 8. 桌面技术选型、渐进迁移与架构演进
 
 把 Electron、Tauri、Flutter、Compose Multiplatform 以及 macOS 原生（SwiftUI/AppKit）、Windows 原生（WinUI）放进同一个桌面需求。围绕谁渲染界面、谁调用系统、哪些代码可复用、用户如何安装更新、团队如何维护做比较。前面讲窗口、文件和菜单时用原生调用链做小对照，这里再用完整场景作决策。

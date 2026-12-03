@@ -79,7 +79,7 @@ function createWindowManager(workspaceSession, settings, diagnostics) {
       }
     };
     const noArgs = (args) => args.length === 0;
-    bindCapture(window, (channel, validate, handle) => register(contents, channel, validate, handle), withDialog, diagnostics);
+    bindCapture(window, (channel, validate, handle) => register(contents, channel, validate, handle), withDialog, diagnostics, settings);
     let pageStarted = performance.now();
     let pageReady = false;
     contents.on('did-start-navigation', (event) => {

@@ -92,6 +92,7 @@ function attachCapture(api, level, filterLogs, exportSnapshot) {
     if (result.status === 'selected') {
       updatePath(result.adbPath);
       await loadDevices();
+      if (!result.persisted) status.textContent += ' ADB 路径仅在当前窗口可用。';
     } else {
       status.textContent = result.status === 'canceled' ? '已取消选择 ADB。' : '请先完成当前对话框。';
     }

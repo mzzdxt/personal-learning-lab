@@ -54,7 +54,7 @@ async function verifyDesktop(app, primary, fixture) {
   const editor = primary.getByRole('textbox', { name: '日志文本' });
   assert.equal(await editor.inputValue(), original);
   assert.deepEqual(JSON.parse(await readFile(settingsFile, 'utf8')), {
-    schemaVersion: 2, lastExportDirectory: legacyDir,
+    schemaVersion: 3, lastExportDirectory: legacyDir, adbPath: null,
   });
   await verifyAccessibleNames(primary);
 
@@ -104,7 +104,7 @@ async function verifyDesktop(app, primary, fixture) {
   assert.equal(await readFile(target, 'utf8'), snapshot);
   assert.equal(await readFile(firstLog, 'utf8'), original);
   const savedSettings = await readFile(settingsFile, 'utf8');
-  assert.deepEqual(JSON.parse(savedSettings), { schemaVersion: 2, lastExportDirectory: exportDir });
+  assert.deepEqual(JSON.parse(savedSettings), { schemaVersion: 3, lastExportDirectory: exportDir, adbPath: null });
 
   await app.evaluate(({ dialog }) => { dialog.showSaveDialog = async () => ({ canceled: true }); });
   await exportButton.press('Enter');

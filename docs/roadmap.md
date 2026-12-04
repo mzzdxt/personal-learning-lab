@@ -19,7 +19,9 @@
 
 ## 逐周目录
 
-课程自检运行 `python3 examples/reference/audit.py --through 48`。验证环境见[课程验证记录](verification.md)。
+课程自检运行 `python3 examples/reference/audit.py --through 56`。验证环境见[课程验证记录](verification.md)。
+
+原规划的学习内容和对应的验收任务见[逐周覆盖索引](coverage.md)。
 
 
 ### 图形数学与可编程管线
@@ -92,3 +94,15 @@
 - [第 46 周 Compute Shader、SSBO 与内存屏障](lessons/06-performance.md#w46)
 - [第 47 周 能力表、上下文丢失和降级](lessons/06-performance.md#w47)
 - [第 48 周 性能与故障综合复测](lessons/06-performance.md#w48)
+
+
+### 综合项目：桌面 3D 渲染器与 Android 视频特效
+
+- [第 49 周 冻结 3D 渲染器的功能与测试场景](lessons/07-capstones.md#w49)
+- [第 50 周 整合光照、阴影、HDR 与调试缓冲](lessons/07-capstones.md#w50)
+- [第 51 周 3D 画质诊断与性能定位](lessons/07-capstones.md#w51)
+- [第 52 周 3D 渲染器交付验收](lessons/07-capstones.md#w52)
+- [第 53 周 整合 Android 实时特效链](lessons/07-capstones.md#w53)
+- [第 54 周 对齐 Android 预览与导出](lessons/07-capstones.md#w54)
+- [第 55 周 稳定性、持续负载和故障恢复](lessons/07-capstones.md#w55)
+- [第 56 周 最终验收与技术复盘](lessons/07-capstones.md#w56)

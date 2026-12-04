@@ -1,6 +1,6 @@
 # 综合项目规格与验收矩阵
 
-第 49–56 周交付两个教学项目。使用[桌面 3D 渲染器](../examples/desktop/CAPSTONE.md)和[Android 视频特效样例](../examples/android/README.md)作为运行入口。每次验收保留环境、命令、输入和参考输出，对应的课程步骤见第 49–56 周规划。
+第 49–56 周交付两个教学项目。使用[桌面 3D 渲染器](../examples/desktop/CAPSTONE.md)和[Android 视频特效样例](../examples/android/README.md)作为运行入口。每次验收保留环境、命令、输入和参考输出，对应的课程步骤见[最后 8 周](lessons/07-capstones.md#w49)。
 
 ## 桌面 3D 渲染器
 

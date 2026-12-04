@@ -13,5 +13,6 @@
 | [`android-framework`](https://github.com/mzzdxt/personal-learning-lab/tree/android-framework) | 从 Android 应用入口追踪 Framework 与系统服务，配套源码阅读、真机或模拟器实验和跨进程排障 |
 | [`android-performance`](https://github.com/mzzdxt/personal-learning-lab/tree/android-performance) | 从性能基线和系统 trace 到启动、滚动、内存、功耗与发布回归治理 |
 | [`cs-graduate-prep`](https://github.com/mzzdxt/personal-learning-lab/tree/cs-graduate-prep) | 计算机研究生预备自学路线，含 48 周数学与专业课、实验验收和考研评估 |
+| [`electronic-information`](https://github.com/mzzdxt/personal-learning-lab/tree/electronic-information) | 电子信息公共基础、软件工程、智能信息处理、通信、嵌入式和集成电路讲义，配套练习与实验 |
 
 新增主题时，创建独立的主题分支，再更新此索引。

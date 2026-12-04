@@ -27,4 +27,4 @@ adb logcat -d -s OpenGLLab:I
 
 ## 本次验证
 
-当前环境已用 JDK 17、Platform 36 和 Build Tools 35.0.1 成功编译、打包与签名。ADB 启动时的本地监听被拒绝，模拟器的启动通信也受限制。上述设备像素、故障日志及 Surface 重建留待支持 GLES 3.0 的设备实测。
+JDK 17、SDK Platform 36 和 Build Tools 35.0.1 构建与签名成功。API 36 只读模拟器使用 ANGLE/SwiftShader、GLES 3.1，像素与故障自检全部通过。物理设备性能与生命周期需要在目标设备另行验证。

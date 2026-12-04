@@ -8,5 +8,10 @@
 | 实际 OpenGL 绘制 | macOS CGL，Core 4.1 APPLE-23.1.1，GLSL 4.10，Apple Software Renderer。三角形和索引四边形的像素符合预期，立方体两姿态的输出可区分 | [桌面实验自检](../examples/desktop/README.md) |
 | 两种黑屏 | 错误 GLSL 产生编译日志，零 Viewport 不写图元。两种故障均可在恢复有效配置后重新取得正常像素 | [桌面故障复现](../examples/desktop/README.md) |
 | Android 构建 | JDK 17、SDK Platform 36 和 Build Tools 35.0.1 构建并校验 APK 签名 | [Android 构建与像素自检](../examples/android/README.md) |
+| Android 运行 | API 36 只读模拟器，ANGLE/SwiftShader，GLES 3.1。三角形中心 RGB (230,72,53)，四边形 (43,210,190)，立方体 (53,105,169)，零视口为背景色，错误 Shader 得到预期日志。自检通过 | [Android 像素自检](../examples/android/README.md) |
 
-Android 基础实验的真机或模拟器像素、生命周期和编译故障日志需要支持 GLES 3.0 的运行环境，步骤见 Android 实验。桌面结果来自实际 GL 调用的软件渲染上下文，硬件性能样本按设备另行记录。
+桌面和模拟器结果验证对应运行环境的画面行为。物理设备上的 Surface 恢复和硬件性能需要目标设备实测，步骤见 Android 实验。
+
+## 第 9–16 周 · 资源、颜色和多通道
+
+同一 CGL Core 上下文实际运行了两次 FBO 处理并读取各通道像素。对不透明黑色 sRGB 附件叠 0.5 Alpha 的白色，关闭 sRGB 转换时字节为 128，启用线性光混合和编码后为 188。 [FBO 与线性光混合实验](../examples/desktop/EFFECTS.md)

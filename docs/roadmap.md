@@ -19,7 +19,7 @@
 
 ## 逐周目录
 
-课程自检运行 `python3 examples/reference/audit.py --through 8`。验证环境见[课程验证记录](verification.md)。
+课程自检运行 `python3 examples/reference/audit.py --through 16`。验证环境见[课程验证记录](verification.md)。
 
 
 ### 图形数学与可编程管线
@@ -32,3 +32,15 @@
 - [第 6 周 深度、模板与混合](lessons/01-pipeline.md#w06)
 - [第 7 周 UV、纹理过滤和 Mipmap](lessons/01-pipeline.md#w07)
 - [第 8 周 GLSL 接口与基础复测](lessons/01-pipeline.md#w08)
+
+
+### GL 资源、颜色与多通道渲染
+
+- [第 9 周 GL 状态、绑定与资源所有权](lessons/02-resources.md#w09)
+- [第 10 周 FBO、附件与 Viewport](lessons/02-resources.md#w10)
+- [第 11 周 像素格式、行对齐、上传与读回](lessons/02-resources.md#w11)
+- [第 12 周 线性光、sRGB 与预乘 Alpha](lessons/02-resources.md#w12)
+- [第 13 周 MSAA、Resolve 与多个渲染目标](lessons/02-resources.md#w13)
+- [第 14 周 全屏通道与 Ping-Pong](lessons/02-resources.md#w14)
+- [第 15 周 Uniform、UBO 与参数更新](lessons/02-resources.md#w15)
+- [第 16 周 通道依赖、资源生命周期与回归](lessons/02-resources.md#w16)

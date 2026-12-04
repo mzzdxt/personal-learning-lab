@@ -17,7 +17,10 @@ def markdown_files(root):
     yield root / "README.md"
     yield from sorted((root / "docs").rglob("*.md"))
     for group in ("reference", "desktop", "android"):
-        yield from sorted((root / "examples" / group).glob("*.md"))
+        yield from sorted(
+            path for path in (root / "examples" / group).rglob("*.md")
+            if ".build" not in path.relative_to(root).parts
+        )
 
 
 def check(root, through):
@@ -47,6 +50,12 @@ def check(root, through):
     roadmap = (root / "docs/roadmap.md").read_text()
     for number, (name, title) in chapters.items():
         assert f"[第 {number} 周 {title}](lessons/{name}#w{number:02})" in roadmap
+    if through == 56:
+        coverage = (root / "docs/coverage.md").read_text()
+        rows = re.findall(r"^\| \[(\d{2})\]\(lessons/([^#)]+)#w(\d{2})\)", coverage, re.M)
+        assert [(int(n), name, int(anchor)) for n, name, anchor in rows] == [
+            (number, name, number) for number, (name, _) in chapters.items()
+        ], "Coverage rows must match the original 56-week schedule."
 
     link_count = 0
     for page in markdown_files(root):

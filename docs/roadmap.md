@@ -19,7 +19,7 @@
 
 ## 逐周目录
 
-课程自检运行 `python3 examples/reference/audit.py --through 16`。验证环境见[课程验证记录](verification.md)。
+课程自检运行 `python3 examples/reference/audit.py --through 24`。验证环境见[课程验证记录](verification.md)。
 
 
 ### 图形数学与可编程管线
@@ -44,3 +44,15 @@
 - [第 14 周 全屏通道与 Ping-Pong](lessons/02-resources.md#w14)
 - [第 15 周 Uniform、UBO 与参数更新](lessons/02-resources.md#w15)
 - [第 16 周 通道依赖、资源生命周期与回归](lessons/02-resources.md#w16)
+
+
+### 特效专项
+
+- [第 17 周 UV、时间函数与 SDF 抗锯齿](lessons/03-effects.md#w17)
+- [第 18 周 噪声、位移采样与溶解](lessons/03-effects.md#w18)
+- [第 19 周 调色矩阵、曲线和 3D LUT](lessons/03-effects.md#w19)
+- [第 20 周 高斯近似、可分离卷积与降采样](lessons/03-effects.md#w20)
+- [第 21 周 HDR、Bloom 与色调映射](lessons/03-effects.md#w21)
+- [第 22 周 双输入合成、转场与关键帧](lessons/03-effects.md#w22)
+- [第 23 周 粒子生命周期、广告牌与实例化](lessons/03-effects.md#w23)
+- [第 24 周 屏幕空间描边、景深与特效工作台](lessons/03-effects.md#w24)

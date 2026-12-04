@@ -1,6 +1,7 @@
 package dev.learninglab.opengl;
 
 import android.app.Activity;
+import android.content.Intent;
 import android.os.Bundle;
 import android.opengl.GLSurfaceView;
 import android.widget.Button;
@@ -32,10 +33,17 @@ public final class MainActivity extends Activity {
         button(row, "零视口", () -> draw(() -> renderer.show(PipelineRenderer.ZERO_VIEWPORT)));
         button(row, "编译错误", () -> draw(renderer::breakShader));
         button(row, "像素自检", () -> draw(renderer::checkNextFrame));
+        button(row, "视频特效", () -> startActivity(new Intent(this, VideoActivity.class)));
         root.addView(scrolling);
         root.addView(canvas, new LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT, 0, 1));
         setContentView(root);
+        String effect = getIntent().getStringExtra("video_effect");
+        if (saved == null && effect != null) {
+            startActivity(new Intent(this, VideoActivity.class)
+                .putExtra("video_effect", effect)
+                .putExtra("video_export", getIntent().getBooleanExtra("video_export", false)));
+        }
     }
 
     private void draw(Runnable task) {

@@ -19,7 +19,7 @@
 
 ## 逐周目录
 
-课程自检运行 `python3 examples/reference/audit.py --through 32`。验证环境见[课程验证记录](verification.md)。
+课程自检运行 `python3 examples/reference/audit.py --through 40`。验证环境见[课程验证记录](verification.md)。
 
 
 ### 图形数学与可编程管线
@@ -68,3 +68,15 @@
 - [第 30 周 glTF、场景树与材质读取](lessons/04-rendering.md#w30)
 - [第 31 周 四元数、骨骼与蒙皮](lessons/04-rendering.md#w31)
 - [第 32 周 模型查看器与 3D 渲染阶段验收](lessons/04-rendering.md#w32)
+
+
+### Android EGL、相机与视频
+
+- [第 33 周 EGLDisplay、EGLConfig、Context 与 Surface](lessons/05-android.md#w33)
+- [第 34 周 渲染线程、生命周期与 Surface 重建](lessons/05-android.md#w34)
+- [第 35 周 BufferQueue、SurfaceTexture 与外部纹理](lessons/05-android.md#w35)
+- [第 36 周 MediaCodec 解码、时间戳与帧顺序](lessons/05-android.md#w36)
+- [第 37 周 YUV、RGB、色域与传递函数](lessons/05-android.md#w37)
+- [第 38 周 OES 到 2D 纹理及视频效果链](lessons/05-android.md#w38)
+- [第 39 周 编码 Surface、呈现时间与导出](lessons/05-android.md#w39)
+- [第 40 周 视频链路阶段验收](lessons/05-android.md#w40)

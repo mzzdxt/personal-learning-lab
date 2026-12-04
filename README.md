@@ -12,5 +12,6 @@
 | [`electron-desktop`](https://github.com/mzzdxt/personal-learning-lab/tree/electron-desktop) | 面向 Android 开发者的 Electron 桌面开发路线，从第一个窗口到架构、排障与交付 |
 | [`android-framework`](https://github.com/mzzdxt/personal-learning-lab/tree/android-framework) | 从 Android 应用入口追踪 Framework 与系统服务，配套源码阅读、真机或模拟器实验和跨进程排障 |
 | [`android-performance`](https://github.com/mzzdxt/personal-learning-lab/tree/android-performance) | 从性能基线和系统 trace 到启动、滚动、内存、功耗与发布回归治理 |
+| [`codex/cs-graduate-prep`](https://github.com/mzzdxt/personal-learning-lab/tree/codex/cs-graduate-prep) | 计算机研究生预备自学路线，含 48 周数学与专业课、实验验收和考研评估 |
 
 新增主题时，创建独立的主题分支，再更新此索引。

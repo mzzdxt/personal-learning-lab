@@ -1,0 +1,34 @@
+# OpenGL 56 周学习路线
+
+每周约 7 小时。桌面实验以 OpenGL 3.3 Core 的能力为基线，Android 以 GLES 3.0 为基线。需要计算着色器、特定附件格式或 GPU 计时的章节，先检查实际设备能力，再运行对应实验。桌面环境确认版本和是否使用 Core Profile，移动设备同时记录 EGL、GL、GLSL 与相关扩展。 [Khronos OpenGL Registry](https://registry.khronos.org/OpenGL/index_gl.php) · [OpenGL ES Registry](https://registry.khronos.org/OpenGL/index_es.php) · [EGL Registry](https://registry.khronos.org/EGL/)
+
+学习前能写最小 Kotlin 或 C++ 程序即可开始。第 3–5 周补齐向量、矩阵、齐次坐标和插值，第 12 周补颜色与 Alpha。原有 56 周内容按同一顺序保留。已具备的知识可直接通过本周练习与验收。
+
+## 每周学习与验收
+
+| 时段 | 内容 | 留下的证据 |
+| --- | --- | --- |
+| 2 小时 | 读规范相关段落，手算一个最小输入 | 输入、所处空间、公式和成立条件 |
+| 3 小时 | 完成实验并独立改一个参数 | 运行方式、参考帧或像素样本 |
+| 1 小时 | 故意注入一个错误，定位后修复 | 错误现场、第一次产生错误的通道和修复前后证据 |
+| 1 小时 | 闭卷练习和阶段补习 | 答案、错因、复测题和结果 |
+
+基础题用于检查定义和计算，应用题用于检查实现与诊断。实验在目标环境记录设备、驱动、分辨率、画质、输入和测量范围。硬件未覆盖的项目先保存参考推导、运行步骤和待测条件，设备就绪后补测。
+
+规范里查对象状态、错误条件和版本。用 [Android GLES 说明](https://developer.android.com/develop/ui/views/graphics/opengl/about-opengl)及 [AOSP 图形架构](https://source.android.com/docs/core/graphics/architecture) 理解平台行为，用 [RenderDoc](https://github.com/baldurk/renderdoc) 或设备支持的跟踪工具观察真实提交。
+
+## 逐周目录
+
+课程自检运行 `python3 examples/reference/audit.py --through 8`。验证环境见[课程验证记录](verification.md)。
+
+
+### 图形数学与可编程管线
+
+- [第 1 周 上下文与第一个三角形](lessons/01-pipeline.md#w01)
+- [第 2 周 VBO、VAO、EBO 与索引](lessons/01-pipeline.md#w02)
+- [第 3 周 向量、矩阵与变换顺序](lessons/01-pipeline.md#w03)
+- [第 4 周 坐标空间、相机与投影](lessons/01-pipeline.md#w04)
+- [第 5 周 图元、光栅化与插值](lessons/01-pipeline.md#w05)
+- [第 6 周 深度、模板与混合](lessons/01-pipeline.md#w06)
+- [第 7 周 UV、纹理过滤和 Mipmap](lessons/01-pipeline.md#w07)
+- [第 8 周 GLSL 接口与基础复测](lessons/01-pipeline.md#w08)

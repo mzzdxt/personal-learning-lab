@@ -1,18 +1,17 @@
-# personal-learning-lab
-个人学习知识库
+# OpenGL 从入门到进阶
 
-每个学习主题有一个独立分支，`main` 是主题索引。
+56 周、七阶段的实时图形学课程。以 Android OpenGL ES 和 EGL 为工程环境，用桌面 OpenGL Core 对照数学、着色器和渲染通道。每章有原理、例题、基础与应用练习、解析和验收任务。
 
-| 主题分支 | 内容 |
-| --- | --- |
-| [`kotlin-multiplatform`](https://github.com/mzzdxt/personal-learning-lab/tree/kotlin-multiplatform) | Kotlin Multiplatform 学习路线、文章和项目实验 |
-| [`on-device-inference`](https://github.com/mzzdxt/personal-learning-lab/tree/on-device-inference) | Android 端侧推理文章和配套实验 |
-| [`career-planning`](https://github.com/mzzdxt/personal-learning-lab/tree/career-planning) | 职业规划，待补充 |
-| [`android-audio-video`](https://github.com/mzzdxt/personal-learning-lab/tree/android-audio-video) | Android 音视频系列。公共基础、播放器、剪辑与特效、实时通话 |
-| [`electron-desktop`](https://github.com/mzzdxt/personal-learning-lab/tree/electron-desktop) | 面向 Android 开发者的 Electron 桌面开发路线，从第一个窗口到架构、排障与交付 |
-| [`android-framework`](https://github.com/mzzdxt/personal-learning-lab/tree/android-framework) | 从 Android 应用入口追踪 Framework 与系统服务，配套源码阅读、真机或模拟器实验和跨进程排障 |
-| [`android-performance`](https://github.com/mzzdxt/personal-learning-lab/tree/android-performance) | 从性能基线和系统 trace 到启动、滚动、内存、功耗与发布回归治理 |
-| [`cs-graduate-prep`](https://github.com/mzzdxt/personal-learning-lab/tree/cs-graduate-prep) | 计算机研究生预备自学路线，含 48 周数学与专业课、实验验收和考研评估 |
-| [`electronic-information`](https://github.com/mzzdxt/personal-learning-lab/tree/electronic-information) | 电子信息公共基础、软件工程、智能信息处理、通信、嵌入式和集成电路讲义，配套练习与实验 |
+[先修要求、学习节奏和逐章目录](docs/roadmap.md) · [验证记录](docs/verification.md) · [桌面实验](examples/desktop/README.md) · [Android 实验](examples/android/README.md)
 
-新增主题时，创建独立的主题分支，再更新此索引。
+| 周次 | 主题 | 阶段成果 |
+| --- | --- | --- |
+| 1–8 | [图形数学与可编程管线](docs/lessons/01-pipeline.md) | 纹理立方体与黑屏定位记录 |
+| 9–16 | 资源、颜色与多通道 | 可查看附件的多通道处理链 |
+| 17–24 | 特效专项 | 有参考帧与开销对照的特效工作台 |
+| 25–32 | 进阶 3D | 具备材质、阴影调试能力的模型查看器 |
+| 33–40 | Android EGL、相机与视频 | 可验证方向、颜色和时间轴的视频效果链 |
+| 41–48 | 抓帧、性能、同步与设备兼容 | 能复现和复测的诊断报告 |
+| 49–56 | 两个综合项目 | 3D 渲染器和 Android 视频渲染器的交付规格 |
+
+已有 Android 经验可以加快熟悉内容。每章用一个可复现的例子验证原理、实现和错误定位。[从第 1 周三角形开始](docs/lessons/01-pipeline.md#w01)。

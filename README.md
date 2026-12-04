@@ -1,17 +1,16 @@
-# personal-learning-lab
-个人学习知识库
+# 电子信息自学讲义
 
-每个学习主题有一个独立分支，`main` 是主题索引。
+面向有 Android 和软件工程经验、希望了解电子信息不同方向的在职学习者。8 章公共基础加五个方向各 8 章。每章配有讲解、例题、学习技巧和可折叠的习题解析，每个方向有一个综合实验。
 
-| 主题分支 | 内容 |
+[阅读顺序、先修关系与验收](docs/roadmap.md)
+
+| 讲义 | 学完能完成 |
 | --- | --- |
-| [`kotlin-multiplatform`](https://github.com/mzzdxt/personal-learning-lab/tree/kotlin-multiplatform) | Kotlin Multiplatform 学习路线、文章和项目实验 |
-| [`on-device-inference`](https://github.com/mzzdxt/personal-learning-lab/tree/on-device-inference) | Android 端侧推理文章和配套实验 |
-| [`career-planning`](https://github.com/mzzdxt/personal-learning-lab/tree/career-planning) | 职业规划，待补充 |
-| [`android-audio-video`](https://github.com/mzzdxt/personal-learning-lab/tree/android-audio-video) | Android 音视频系列。公共基础、播放器、剪辑与特效、实时通话 |
-| [`electron-desktop`](https://github.com/mzzdxt/personal-learning-lab/tree/electron-desktop) | 面向 Android 开发者的 Electron 桌面开发路线，从第一个窗口到架构、排障与交付 |
-| [`android-framework`](https://github.com/mzzdxt/personal-learning-lab/tree/android-framework) | 从 Android 应用入口追踪 Framework 与系统服务，配套源码阅读、真机或模拟器实验和跨进程排障 |
-| [`android-performance`](https://github.com/mzzdxt/personal-learning-lab/tree/android-performance) | 从性能基线和系统 trace 到启动、滚动、内存、功耗与发布回归治理 |
-| [`cs-graduate-prep`](https://github.com/mzzdxt/personal-learning-lab/tree/cs-graduate-prep) | 计算机研究生预备自学路线，含 48 周数学与专业课、实验验收和考研评估 |
+| [公共基础](docs/lessons/foundations.md) | 手算基本电路、卷积和采样，核对频谱、噪声及逻辑时序 |
+| [软件工程](docs/lessons/software-engineering.md) | 给离线同步系统写规格、分层、做迁移与测试、准备发布和回滚 |
+| [人工智能与智能信息处理](docs/lessons/intelligent-information.md) | 完成分组评估的端侧音频分类，从信号特征走到部署验证 |
+| [通信工程与信号处理](docs/lessons/communications-and-dsp.md) | 解释滤波和调制，仿真数字基带链路并测误码率 |
+| [嵌入式与电子系统](docs/lessons/embedded-systems.md) | 搭建定时采样、缓冲和传输链路，测丢样与截止时间 |
+| [集成电路与微电子](docs/lessons/integrated-circuits.md) | 从 CMOS 与小信号分析过渡到 RTL、验证和时序检查 |
 
-新增主题时，创建独立的主题分支，再更新此索引。
+需要准备报考时，在目标院校招生目录核对报考方向、初试和复试，再用培养方案确定长期学习重点。 [研招网硕士目录](https://yz.chsi.com.cn/zsml/)

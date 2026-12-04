@@ -11,7 +11,7 @@
 | 17–24 | [特效专项](docs/lessons/03-effects.md) | 有参考帧与开销对照的特效工作台 |
 | 25–32 | [进阶 3D](docs/lessons/04-rendering.md) | 具备材质、阴影调试能力的模型查看器 |
 | 33–40 | [Android EGL、相机与视频](docs/lessons/05-android.md) | 可验证方向、颜色和时间轴的视频效果链 |
-| 41–48 | 抓帧、性能、同步与设备兼容 | 能复现和复测的诊断报告 |
+| 41–48 | [抓帧、性能、同步与设备兼容](docs/lessons/06-performance.md) | 能复现和复测的诊断报告 |
 | 49–56 | 两个综合项目 | [3D 渲染器和 Android 视频渲染器的交付规格](docs/projects.md) |
 
 已有 Android 经验可以加快熟悉内容。每章用一个可复现的例子验证原理、实现和错误定位。[从第 1 周三角形开始](docs/lessons/01-pipeline.md#w01)。

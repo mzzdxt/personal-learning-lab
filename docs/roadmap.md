@@ -19,7 +19,7 @@
 
 ## 逐周目录
 
-课程自检运行 `python3 examples/reference/audit.py --through 40`。验证环境见[课程验证记录](verification.md)。
+课程自检运行 `python3 examples/reference/audit.py --through 48`。验证环境见[课程验证记录](verification.md)。
 
 
 ### 图形数学与可编程管线
@@ -80,3 +80,15 @@
 - [第 38 周 OES 到 2D 纹理及视频效果链](lessons/05-android.md#w38)
 - [第 39 周 编码 Surface、呈现时间与导出](lessons/05-android.md#w39)
 - [第 40 周 视频链路阶段验收](lessons/05-android.md#w40)
+
+
+### 抓帧、性能、同步与设备兼容
+
+- [第 41 周 抓帧、调试标签与最小复现](lessons/06-performance.md#w41)
+- [第 42 周 CPU 提交、GPU 执行与呈现节奏](lessons/06-performance.md#w42)
+- [第 43 周 批处理、实例化与剔除](lessons/06-performance.md#w43)
+- [第 44 周 Overdraw、带宽、格式与分辨率](lessons/06-performance.md#w44)
+- [第 45 周 流式上传、PBO、Fence 与读回](lessons/06-performance.md#w45)
+- [第 46 周 Compute Shader、SSBO 与内存屏障](lessons/06-performance.md#w46)
+- [第 47 周 能力表、上下文丢失和降级](lessons/06-performance.md#w47)
+- [第 48 周 性能与故障综合复测](lessons/06-performance.md#w48)

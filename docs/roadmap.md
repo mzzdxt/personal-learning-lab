@@ -19,7 +19,7 @@
 
 ## 逐周目录
 
-课程自检运行 `python3 examples/reference/audit.py --through 24`。验证环境见[课程验证记录](verification.md)。
+课程自检运行 `python3 examples/reference/audit.py --through 32`。验证环境见[课程验证记录](verification.md)。
 
 
 ### 图形数学与可编程管线
@@ -56,3 +56,15 @@
 - [第 22 周 双输入合成、转场与关键帧](lessons/03-effects.md#w22)
 - [第 23 周 粒子生命周期、广告牌与实例化](lessons/03-effects.md#w23)
 - [第 24 周 屏幕空间描边、景深与特效工作台](lessons/03-effects.md#w24)
+
+
+### 进阶 3D 渲染
+
+- [第 25 周 网格、法线、切线空间与基础光照](lessons/04-rendering.md#w25)
+- [第 26 周 阴影贴图、深度偏移与 PCF](lessons/04-rendering.md#w26)
+- [第 27 周 PBR、粗糙度、金属度与 BRDF](lessons/04-rendering.md#w27)
+- [第 28 周 Cubemap、环境光与 IBL](lessons/04-rendering.md#w28)
+- [第 29 周 前向、延迟渲染与透明合成](lessons/04-rendering.md#w29)
+- [第 30 周 glTF、场景树与材质读取](lessons/04-rendering.md#w30)
+- [第 31 周 四元数、骨骼与蒙皮](lessons/04-rendering.md#w31)
+- [第 32 周 模型查看器与 3D 渲染阶段验收](lessons/04-rendering.md#w32)
